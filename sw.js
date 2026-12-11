@@ -32,8 +32,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Google Fonts: use the saved copy right away, refresh it in the background.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  // Google Fonts and the picture-saving helper: use the saved copy right away, refresh it in the background.
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || url.hostname === 'cdnjs.cloudflare.com') {
     e.respondWith(caches.open(CACHE).then(async c => {
       const saved = await c.match(req);
       const fresh = fetch(req).then(res => {

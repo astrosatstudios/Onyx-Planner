@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Onyx-Planner</title>
 <meta name="claude:search" content="Onyx-Planner is a paper-style monthly planner book with a customizable cover, ring binding and page-turn animation. Write and draw on each month with Apple Pencil or a finger using pen, pencil, brush, highlighter, marker and calligraphy tools plus erasers, and pinch to zoom. Add recurring events and tasks, sticky notes, to-do lists, photos, emoji and stickers, and apply seasonal or holiday month templates or design and share your own. Save favourite pens, colours and whole themes, and share themes with friends. Similar to a digital planner or bullet journal app.">
-<meta name="app-version" content="2026.12.11-6">
+<meta name="app-version" content="2026.12.11-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -160,7 +160,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 .pv svg{position:absolute;inset:0;width:100%;height:100%}
 .pv span{position:absolute;left:6px;bottom:5px;font-size:26px;line-height:1.1;padding:1px 6px;border-radius:8px;background:inherit}
 .nm{padding:6px 10px;font:800 14px Nunito;display:flex;justify-content:space-between;gap:4px}
-.tacts{display:flex;gap:6px;padding:0 8px 8px}
+.tacts{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 8px}
 .tacts .btn{flex:1;min-height:36px;padding:0 6px;font-size:13px}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
 .egrid button{height:54px;font-size:32px;border:0;background:#f5f3fa;border-radius:12px;padding:0}
@@ -188,6 +188,52 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 #toast.show{opacity:1}
 #upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);background:#fff;border-radius:16px;padding:6px 6px 6px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 34px rgba(0,0,0,.4);z-index:55;font-weight:800;width:max-content;max-width:calc(100% - 24px)}
 #upd[hidden]{display:none}
+.pinb{position:absolute;left:calc(50% - 28px);top:-34px;width:56px;height:56px;border:0;background:transparent;padding:0;display:grid;place-items:center;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));cursor:pointer;z-index:3}
+.pinb svg{width:48px;height:48px}
+.it.pinned.sel{outline-style:solid;outline-color:rgba(224,49,49,.55)}
+.iact .pinfo{background:transparent;color:var(--mut);font-weight:700;font-size:17px}
+#sheet.small{width:min(420px,100%)}
+.xp{top:170px}
+.wk{position:absolute;left:70px;right:30px;top:150px;bottom:32px;display:grid;grid-template-rows:repeat(7,minmax(0,1fr));border-top:1.5px solid var(--rl)}
+.wrow{display:grid;grid-template-columns:92px minmax(0,1fr);border-bottom:1.5px solid var(--rl);min-height:0}
+.wdate{border-right:1.5px solid var(--rl);padding:8px 10px;display:flex;flex-direction:column;color:var(--pi)}
+.wdate b{font:800 14px Nunito;color:var(--pa)}
+.wdate span{font:700 40px/1.05 var(--hf)}
+.wdate small{font:700 12px Nunito;opacity:.7}
+.wrow.today .wdate{background:color-mix(in srgb,var(--pa) 14%,transparent)}
+.wbody{padding:8px 10px;overflow:hidden;background:repeating-linear-gradient(to bottom,transparent 0 35px,color-mix(in srgb,var(--pi) 13%,transparent) 35px 36.5px)}
+.wbody .evs{margin-top:0;max-width:62%}
+.hol2{font:800 12px Nunito;color:var(--pa);margin-bottom:3px}
+.dleft{position:absolute;left:70px;width:380px;top:150px;bottom:32px;display:flex;flex-direction:column}
+.dall{min-height:64px;padding:4px 0 6px;border-top:1.5px solid var(--rl)}
+.dall b,.dright b{font:800 14px Nunito;color:var(--pa)}
+.hr{flex:1;display:grid;grid-template-columns:50px minmax(0,1fr);border-top:1px solid var(--rl);min-height:0;overflow:hidden}
+.hr span{font:700 12px Nunito;color:var(--pa);padding-top:3px}
+.hr .evs{margin-top:2px}
+.dright{position:absolute;left:480px;right:30px;top:150px;bottom:32px;display:flex;flex-direction:column}
+.dright b{margin:6px 0 2px}
+.tl{height:42px;border-bottom:1px solid var(--rl);display:flex;align-items:center;flex:none}
+.bx{width:20px;height:20px;border:2px solid var(--rl);border-radius:5px}
+.dnotes{flex:1;background:repeating-linear-gradient(to bottom,transparent 0 40px,var(--rl) 40px 42px)}
+.himg{position:absolute;left:470px;right:30px;top:16px;height:160px;pointer-events:none}
+.himg img{width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.himg.clear img{object-fit:contain;object-position:right center;border-radius:0;box-shadow:none}
+.himg.small{height:124px}
+.hdraw{position:absolute;left:0;top:0;width:800px;height:190px;pointer-events:none}
+.hdraw.small{height:150px;object-fit:cover;object-position:top;opacity:.65}
+.pv-week{background-image:linear-gradient(90deg,transparent 28px,var(--rl) 28px 30px,transparent 30px),repeating-linear-gradient(to bottom,transparent 0 10px,var(--rl) 10px 12px)}
+.pv-day{background-image:linear-gradient(90deg,transparent 52%,var(--rl) 52%,var(--rl) calc(52% + 2px),transparent calc(52% + 2px)),repeating-linear-gradient(to bottom,transparent 0 8px,var(--rl) 8px 9px)}
+.pvh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right top}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tag{flex-basis:100%;color:var(--mut);font-weight:700;font-size:13px}
+.hed{position:relative;width:100%;aspect-ratio:800/190;border-radius:12px;overflow:hidden;border:1.5px solid #d4d0e0;container-type:inline-size}
+.hed canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.hname{position:absolute;left:9.75cqw;top:5cqw;font-size:9cqw;line-height:1;opacity:.3;pointer-events:none;white-space:nowrap}
+.htools{margin:8px 0;gap:2px;flex-wrap:wrap}
+body{background-size:cover;background-position:center}
+#plabel{border:0;background:transparent;height:44px;border-radius:12px;color:var(--uk);cursor:pointer}
+#plabel:hover{background:#f4f2f9}
+#plabel::after{content:'';display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;vertical-align:-1px}
 .fontg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;max-height:232px;overflow:auto;padding:3px;overscroll-behavior:contain}
 .fo{min-height:48px;border:1.5px solid #d4d0e0;border-radius:10px;background:#fff;font-size:19px;line-height:1.1;padding:4px 8px;color:var(--uk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fo.on{border-color:var(--sel);background:var(--hi);color:var(--sel)}
@@ -241,7 +287,7 @@ details summary{font-weight:800;min-height:44px;display:flex;align-items:center;
   <div id="bot">
     <div class="bar">
       <button class="ib" id="b-prev" aria-label="Previous page"></button>
-      <div id="plabel">Planner</div>
+      <button id="plabel" title="Pages: add, rename or delete">Planner</button>
       <button class="ib" id="b-next" aria-label="Next page"></button>
     </div>
     <div class="bar">
@@ -258,6 +304,8 @@ details summary{font-weight:800;min-height:44px;display:flex;align-items:center;
 <div id="toast" role="status"></div>
 <input type="file" id="f-photo" accept="image/*" hidden>
 <input type="file" id="f-stk" accept="image/*" multiple hidden>
+<input type="file" id="f-head" accept="image/*" hidden>
+<input type="file" id="f-desk" accept="image/*" hidden>
 <input type="file" id="f-cover" accept="image/*" hidden>
 <input type="file" id="f-import" accept=".json,application/json" hidden>
 <script>
@@ -346,6 +394,21 @@ const TPL={
 const HOL=['newyear','valentine','shamrock','easter','bloom','sunny','fireworks','seaside','school','halloween','harvest','holly'];
 const SEA=m=>m===11||m<2?'winter':m<5?'spring':m<8?'summer':'fall';
 const PATTERNS=['lines','dots','grid','plain'];
+const MT=[
+[['Winter frost','snow','#f4f8ff','#1c2f4a','#3b7dd8','#a5d8ff','dots','Playfair Display'],['Cozy cocoa','cocoa','#fbf5ee','#3b2418','#8b4a2b','#e8c39e','lines','Caveat'],['Midnight stars','stars','#1d2033','#ecebff','#ffd166','#9d8cff','dots','Cinzel'],['Fresh start','sparkles','#ffffff','#222222','#4263eb','#ffd43b','grid','Quicksand'],['Snowy pines','pines','#f5faf7','#183a2b','#2f7d5b','#b2f2bb','lines','Amatic SC'],['Champagne','sparkles','#fffaf0','#3b3220','#c9a227','#f1e3b8','dots','Cormorant Garamond'],['Moonlit','moons','#f3f2fb','#262447','#6c63ff','#ffd166','lines','Sacramento'],['Hygge','cocoa','#f6efe7','#3a3029','#a0522d','#d4b896','grid','Gochi Hand'],['Icy blue','snow','#eef7fb','#0b3a4a','#1098ad','#99e9f2','dots','Comfortaa']],
+[['Pink bows','bows','#fff5f8','#4a1d2b','#f06595','#ffc9de','dots','Great Vibes'],['Love letters','hearts','#f3e6d4','#4a2a1f','#c92a2a','#e8a598','lines','Homemade Apple'],['Cherry kiss','cherries','#fff6f6','#3d1b1b','#e03131','#94d82d','grid','Pacifico'],["Galentine's",'sparkles','#fff0f6','#4b1d3a','#e64980','#fcc2d7','dots','Satisfy'],['Rose garden','flowers','#fff8f6','#3a1f1f','#c2255c','#69db7c','lines','Dancing Script'],['Candy hearts','hearts','#fdf4ff','#3b2a4a','#da77f2','#ffa8a8','grid','Fredoka'],['Lovebirds','butterflies','#fff7f2','#4a2c2a','#ff6b6b','#ffd8a8','lines','Indie Flower'],['Midnight romance','hearts','#24141f','#fbe9f1','#ff6b9a','#c084fc','dots','Abril Fatface'],['Winter blush','snow','#fdf5f7','#4a2c3a','#e599b0','#c5d7f2','dots','Cormorant Garamond']],
+[['Spring showers','rain','#f4f8fb','#1f3240','#4c8ed9','#ffd43b','lines','Kalam'],['Pot of gold','rainbows','#fffdf2','#2b3a1f','#2f9e44','#f59f00','grid','Lobster'],['First blooms','flowers','#fbfdf6','#2f3a22','#f783ac','#94d82d','lines','Caveat'],['Butterfly garden','butterflies','#f8fbff','#28304a','#748ffc','#ffa94d','dots','Sacramento'],['Green tea','leaves','#f3f7ef','#24331f','#5c940d','#a9e34b','grid','Delius'],['Windy skies','clouds','#f1f8ff','#1b3a57','#339af0','#ffd43b','lines','Gloria Hallelujah'],['Mint dots','clover','#f2fbf7','#1d3b30','#20c997','#ffd43b','dots','Quicksand'],['Daffodils','flowers','#fffdf0','#3a3415','#fab005','#74b816','lines','Architects Daughter'],['Lucky stars','sparkles','#f4fbf4','#1f3b26','#2b8a3e','#e9c46a','grid','Cinzel']],
+[['April showers','rain','#f3f7fb','#243447','#5c7cfa','#ffd43b','lines','Kalam'],['Cherry blossom','flowers','#fff7fa','#4a2c3a','#f783ac','#ffdeeb','dots','Great Vibes'],['Bunny pastel','eggs','#fbf8ff','#3d3355','#b197fc','#96f2d7','grid','Comfortaa'],['Rainy day','clouds','#f2f5f8','#2b3440','#748ffc','#a5d8ff','lines','Reenie Beanie'],['Tulips','flowers','#fffaf5','#3a2a22','#f76707','#e64980','lines','Dancing Script'],['Bees and blooms','bees','#fffcf0','#3a3010','#fab005','#f783ac','dots','Gochi Hand'],['After the rain','rainbows','#f8fbff','#2a2f45','#ff8787','#74c0fc','grid','Fredoka'],['Garden green','leaves','#f4f9f1','#1f3324','#40c057','#d8f5a2','lines','Delius'],['Spring butterflies','butterflies','#fdf9ff','#3b2a4a','#cc5de8','#ffd43b','dots','Satisfy']],
+[['Wildflowers','flowers','#fdfbf4','#3a3322','#e8590c','#5c7cfa','lines','Indie Flower'],['Bumblebee','bees','#fffbea','#3a2f10','#f59f00','#343a40','grid','Fredoka'],['Strawberry fields','cherries','#fff6f5','#3d1e1b','#f03e3e','#51cf66','dots','Pacifico'],['Garden party','butterflies','#f9fdf8','#26392b','#f06595','#63e6be','lines','Dancing Script'],['Lavender','flowers','#f8f5ff','#32284a','#9775fa','#d0bfff','dots','Cormorant Garamond'],['Sunny May','sun','#fffdf0','#3b3212','#fcc419','#ff922b','grid','Quicksand'],['Graduation','stars','#f6f8ff','#14213d','#1d4ed8','#d4a017','lines','Cinzel'],['Blossom bows','bows','#fff8fb','#4a2c40','#f783ac','#ffe066','dots','Great Vibes'],['Picnic','cherries','#fffaf2','#3a2620','#e03131','#ffd8a8','grid','Gloria Hallelujah']],
+[['Lemonade','sun','#fffeef','#3a3510','#ffd43b','#82c91e','dots','Pacifico'],['Beach day','waves','#f2fbfd','#0b3a4a','#15aabf','#ffc078','lines','Kalam'],['Pride rainbow','rainbows','#ffffff','#2b2b2b','#e64980','#228be6','grid','Righteous'],["Father's Day",'stars','#f4f6fa','#1b263b','#415a77','#e0a100','lines','Abril Fatface'],['Summer cherries','cherries','#fff7f7','#3d1b1b','#e03131','#40c057','dots','Satisfy'],['Butterfly meadow','butterflies','#f7fcf5','#263a24','#ff922b','#74c0fc','lines','Indie Flower'],['Starry nights','stars','#1a2035','#eef1ff','#ffd43b','#74c0fc','dots','Sacramento'],['Seashells','waves','#fff8f3','#4a3328','#ff8787','#99e9f2','grid','Cormorant Garamond'],['Party balloons','balloons','#fdf8ff','#33264a','#f06595','#4dabf7','dots','Fredoka']],
+[['Ocean breeze','waves','#f1f9fc','#0b3b54','#1c7ed6','#66d9e8','lines','Satisfy'],['Cherry pie','cherries','#fff8f2','#3d211b','#c92a2a','#e9b872','grid','Homemade Apple'],['Starry sky','stars','#141a33','#eef1ff','#ffd43b','#e03131','dots','Cinzel'],['Sparklers','sparkles','#fbfbff','#1b1f3b','#e03131','#1c7ed6','dots','Righteous'],['Tropical','leaves','#f2fbf5','#123524','#0ca678','#ff6b6b','lines','Lobster'],['Sunshine','sun','#fffcf0','#3b2f12','#f59f00','#ff6b6b','grid','Fredoka'],['Sailing','waves','#f5f8fc','#14213d','#1d3557','#e63946','lines','Special Elite'],['Summer camp','pines','#f6f8f1','#233322','#2b8a3e','#e8590c','grid','Gochi Hand'],['Balloon party','balloons','#fff9f5','#3a2a2a','#e03131','#1971c2','dots','Gloria Hallelujah']],
+[['Sunset','sun','#fff6ef','#3b1f2b','#ff6b35','#a64dff','lines','Pacifico'],['Tropical leaves','leaves','#f1faf4','#163626','#2b9348','#f9c74f','grid','Kalam'],['Summer nights','moons','#1b1d36','#f1efff','#ffd166','#7b6cf6','dots','Sacramento'],['Shell collection','waves','#fff9f4','#3e2c25','#f4978e','#84dcc6','lines','Architects Daughter'],['Busy bees','bees','#fffbe8','#3a3112','#f2b705','#2d2d2d','dots','Gochi Hand'],['Almost school','apples','#fffef6','#2c2a24','#e03131','#2f9e44','lines','Patrick Hand'],['Lemon zest','sun','#fffff0','#353510','#fab005','#94d82d','grid','Quicksand'],['Fireflies','sparkles','#1e2a24','#f0f7ee','#d8f5a2','#ffd43b','dots','Shadows Into Light'],['Sunflowers','flowers','#fffbef','#3a2e14','#f59f00','#7c4a1e','lines','Amatic SC']],
+[['Early autumn','leaves','#fdf8f1','#3b2a1a','#d9480f','#82c91e','lines','Caveat'],['Apple picking','apples','#fff9f5','#3a201c','#c92a2a','#5c940d','grid','Gloria Hallelujah'],['Acorn trail','acorns','#faf4ea','#3a2a18','#8b5a2b','#c9a227','dots','Delius'],['Notebook','stars','#fdfdfb','#1f2a44','#1971c2','#f03e3e','grid','Architects Daughter'],['Harvest moon','moons','#24202e','#f6efe4','#f4a261','#e9c46a','dots','Cinzel'],['Cozy plaid','leaves','#efe3d0','#3b2414','#9c3d1c','#3f5e3a','grid','Special Elite'],['Rainy fall','rain','#f3f4f6','#2d3340','#b5651d','#748ffc','lines','Kalam'],['Golden hour','sun','#fff7e8','#3b2a12','#e8890c','#f7c873','dots','Cormorant Garamond'],['Library','stars','#e9dcc5','#33261a','#7a4a24','#2f4a3a','lines','Abril Fatface']],
+[['Spooky ghosts','ghosts','#1f1b2e','#f3efff','#ffffff','#ff922b','dots','Gochi Hand'],['Bats and moon','bats','#fff4e6','#2b1a12','#2b2b2b','#f59f00','grid','Special Elite'],['Pumpkin patch','pumpkins','#efe2cf','#3a2412','#e8590c','#5c7a29','lines','Amatic SC'],['Autumn leaves','leaves','#fdf5ec','#3a2316','#d9480f','#e0a100','lines','Caveat'],['Candy night','sparkles','#2a1f33','#fff2e6','#ff922b','#b197fc','dots','Righteous'],['Witchy','moons','#f4effa','#2b1d40','#7048e8','#2f9e44','grid','Cinzel'],['Haunted night','bats','#15131c','#ecebf3','#9775fa','#ff922b','dots','Nothing You Could Do'],['Cozy cocoa','cocoa','#f7efe6','#3b2418','#8b4a2b','#f08c00','lines','Indie Flower'],['Acorns and oak','acorns','#fbf3e6','#3a2614','#a0522d','#6b8e23','grid','Delius']],
+[['Falling leaves','leaves','#fdf6ec','#3b2414','#c2410c','#ca8a04','lines','Kalam'],['Acorn harvest','acorns','#f8efe1','#3a2716','#8c5a2b','#b08d57','dots','Amatic SC'],['Cozy knit','cocoa','#f4ece4','#3a2c25','#9c4a2f','#d9b99b','grid','Gochi Hand'],['Grateful','hearts','#fdf6f0','#3d2418','#c2410c','#e9b872','lines','Homemade Apple'],['Rainy November','rain','#f1f2f4','#2c3440','#6c757d','#c2410c','lines','Reenie Beanie'],['Pie and coffee','cocoa','#fbf3e8','#3a2412','#b5651d','#7a4a24','dots','Patrick Hand'],['Harvest moon','moons','#1f1d2b','#f8f0e3','#e9a03b','#c2410c','dots','Cinzel'],['Pinecones','pines','#f3f4ee','#26301f','#5b6b3a','#a0522d','grid','Delius'],['Golden November','sparkles','#fffaf0','#3a2e14','#c9a227','#c2410c','lines','Cormorant Garamond']],
+[['Candy cane','candy','#fffafa','#3a1c1c','#e03131','#2f9e44','dots','Lobster'],['Snowy pines','pines','#f5faf7','#1b2e23','#2b8a3e','#a5d8ff','lines','Amatic SC'],['Presents','gifts','#fff8f6','#3a1d1d','#c92a2a','#d4af37','grid','Fredoka'],['Winter wonderland','snow','#f3f8ff','#1c2f4a','#4c8ed9','#c5d7f2','dots','Great Vibes'],['Hot cocoa','cocoa','#f8efe6','#3b2418','#8b4a2b','#e03131','lines','Caveat'],['Silver and gold','sparkles','#f7f7f9','#2b2b33','#c9a227','#a8a9ad','dots','Cormorant Garamond'],['Silent night','stars','#151a2e','#eef1ff','#ffd43b','#a5d8ff','dots','Cinzel'],['Cozy cabin','pines','#e8dcc8','#33261a','#7a1f1f','#2f5d3a','grid','Special Elite'],['Festival of lights','stars','#f3f7ff','#152a52','#1c4fd6','#c0c7d6','lines','Playfair Display']]];
+MT.forEach((list,m)=>list.forEach(([name,motif,paper,ink,accent,accent2,pattern,head],i)=>{TPL[`m${m}_${i+1}`]={name,grp:'M'+m,paper,ink,accent,accent2,pattern,motif,head}}));
+const monthThemes=m=>[HOL[m],...MT[m].map((_,i)=>`m${m}_${i+1}`)];
 
 /* ---------- header art ---------- */
 const rays=(n,a,b,extra='')=>Array.from({length:n},(_,i)=>`<path d="M0-${a}V-${b}" transform="rotate(${i*360/n})"${extra}/>`).join('');
@@ -365,6 +428,27 @@ const SH={
  ornament:(a,b)=>`<path d="M0-70V-22" stroke="${b}" stroke-width="2"/><rect x="-5" y="-25" width="10" height="7" rx="1.5" fill="#c9a227"/><circle r="17" fill="${a}"/><path d="M-15-4q15 8 30 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>`
 };
 const MOTIF={confetti:{s:['star','burst'],rot:1},hearts:{s:['heart'],rot:1},clover:{s:['clover'],rot:1},eggs:{s:['egg'],rot:1},flowers:{s:['flower'],rot:1},sun:{s:['sun','flower'],big:1},fireworks:{s:['burst','star']},waves:{s:['shell','star'],rot:1},apples:{s:['apple','leaf'],rot:1},pumpkins:{s:['pumpkin','leaf']},leaves:{s:['leaf'],rot:1},ornaments:{s:['ornament','star']},snow:{s:['snow'],rot:1},stars:{s:['star'],rot:1}};
+Object.assign(SH,{
+ moon:(a)=>`<path fill="${a}" d="M6-22a22 22 0 1 0 16 36A17 17 0 0 1 6-22z"/>`,
+ cloud:(a)=>`<path fill="${a}" d="M-24 12a10 10 0 0 1 1-20 14 14 0 0 1 27-5 11 11 0 0 1 17 13 8 8 0 0 1-3 12z"/>`,
+ drop:(a)=>`<path fill="${a}" d="M0-22C9-9 14-1 14 7a14 14 0 0 1-28 0c0-8 5-16 14-29z"/>`,
+ umbrella:(a,b)=>`<path fill="${a}" d="M-26 2a26 26 0 0 1 52 0q-6-5-13 0-6-5-13 0-6-5-13 0-7-5-13 0z"/><path d="M0 2v20a5 5 0 0 1-10 0" stroke="${b}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+ butterfly:(a,b)=>`<g fill="${a}"><ellipse cx="-11" cy="-8" rx="11" ry="13" transform="rotate(-20 -11 -8)"/><ellipse cx="11" cy="-8" rx="11" ry="13" transform="rotate(20 11 -8)"/></g><g fill="${b}"><ellipse cx="-9" cy="11" rx="7" ry="9" transform="rotate(25 -9 11)"/><ellipse cx="9" cy="11" rx="7" ry="9" transform="rotate(-25 9 11)"/></g><rect x="-2" y="-16" width="4" height="34" rx="2" fill="#3b2f2f"/>`,
+ balloon:(a,b)=>`<path d="M0 22q-5 10 3 22" stroke="${b}" stroke-width="2" fill="none"/><ellipse cy="-4" rx="17" ry="21" fill="${a}"/><path d="M-4 18h8l-4 5z" fill="${a}"/><ellipse cx="-6" cy="-12" rx="4" ry="7" fill="#fff" opacity=".45"/>`,
+ pine:(a,b)=>`<path fill="${a}" d="M0-30l14 18H6l14 17H6l16 18h-44l16-18h-14l14-17h-8z"/><rect x="-4" y="23" width="8" height="9" fill="${b}"/>`,
+ gift:(a,b)=>`<rect x="-18" y="-10" width="36" height="30" rx="3" fill="${a}"/><rect x="-21" y="-16" width="42" height="9" rx="2" fill="${a}"/><path d="M0-16v36" stroke="${b}" stroke-width="6"/><path d="M0-16c-8-12-20-6-10 0M0-16c8-12 20-6 10 0" stroke="${b}" stroke-width="4" fill="none"/>`,
+ candy:(a)=>`<path d="M6 30V-8a10 10 0 0 0-20 0" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M6 30V-8a10 10 0 0 0-20 0" stroke="${a}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="6 6"/>`,
+ ghost:(a,b)=>`<path fill="${a}" d="M-17 24V-4a17 17 0 0 1 34 0v28l-6-6-5 6-6-6-6 6-5-6z"/><circle cx="-6" cy="-3" r="3" fill="${b}"/><circle cx="6" cy="-3" r="3" fill="${b}"/>`,
+ bat:(a)=>`<path fill="${a}" d="M-30-8q8 2 10 10 5-6 10 0 4-6 10-4 6-2 10 4 5-6 10 0 2-8 10-10-6 12-14 18-6-4-10 2-4-6-6-4-2-2-6 4-4-6-10-2-8-6-14-18z"/>`,
+ cherry:(a,b)=>`<path d="M-8 12q4-22 14-30M10 10q-2-16-4-28" stroke="#5c7a29" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6-18q10-6 16 2-10 4-16-2z" fill="${b}"/><circle cx="-9" cy="14" r="10" fill="${a}"/><circle cx="11" cy="12" r="10" fill="${a}"/><circle cx="-12" cy="10" r="2.5" fill="#fff" opacity=".6"/>`,
+ acorn:(a,b)=>`<path d="M-14-4h28a14 14 0 0 1-14 24 14 14 0 0 1-14-24z" fill="${a}"/><path d="M-16-4a16 11 0 0 1 32 0z" fill="${b}"/><path d="M0-14v-6" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`,
+ cup:(a,b)=>`<path d="M-16-6h28v16a14 14 0 0 1-28 0z" fill="${a}"/><path d="M12-2h4a6 6 0 0 1 0 12h-4" stroke="${a}" stroke-width="4" fill="none"/><path d="M-8-12q-4-6 0-12M2-12q-4-6 0-12" stroke="${b}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ bee:(a,b)=>`<ellipse cx="-6" cy="-12" rx="8" ry="6" fill="#fff" opacity=".85"/><ellipse cx="6" cy="-12" rx="8" ry="6" fill="#fff" opacity=".85"/><ellipse rx="16" ry="11" fill="${a}"/><path d="M-5-10v20M4-10v20" stroke="${b}" stroke-width="4"/><circle cx="13" cy="-2" r="2" fill="${b}"/>`,
+ rainbow:(a,b)=>`<path d="M-26 10a26 26 0 0 1 52 0" stroke="${a}" stroke-width="6" fill="none"/><path d="M-19 10a19 19 0 0 1 38 0" stroke="${b}" stroke-width="6" fill="none"/><path d="M-12 10a12 12 0 0 1 24 0" stroke="${a}" stroke-width="6" fill="none" opacity=".6"/>`,
+ sparkle:(a)=>`<path fill="${a}" d="M0-24q3 21 24 24-21 3-24 24-3-21-24-24 21-3 24-24z"/>`,
+ bow:(a,b)=>`<path fill="${a}" d="M0 0C-10-14-26-16-26-4S-10 8 0 0zM0 0C10-14 26-16 26-4S10 8 0 0z"/><path fill="${a}" d="M-3 2l-10 22 7-3 4 6 2-24zM3 2l10 22-7-3-4 6-2-24z"/><circle r="5" fill="${b}"/>`
+});
+Object.assign(MOTIF,{moons:{s:['moon','star'],rot:1},clouds:{s:['cloud','drop']},rain:{s:['umbrella','drop'],rot:1},butterflies:{s:['butterfly','flower'],rot:1},balloons:{s:['balloon','star'],rot:1},pines:{s:['pine','snow']},gifts:{s:['gift','star'],rot:1},candy:{s:['candy','ornament']},ghosts:{s:['ghost','bat'],rot:1},bats:{s:['bat','moon'],rot:1},cherries:{s:['cherry','flower'],rot:1},acorns:{s:['acorn','leaf'],rot:1},cocoa:{s:['cup','snow']},bees:{s:['bee','flower'],rot:1},rainbows:{s:['rainbow','cloud']},sparkles:{s:['sparkle','star'],rot:1},bows:{s:['bow','heart'],rot:1}});
 const SLOTS=[[492,62],[600,118],[700,52],[770,138],[548,162],[655,30],[748,92]];
 function motifShapes(st,seed,count){
  const M=MOTIF[st.motif];if(!M)return '';const r=rng(seed);let g='';
@@ -394,6 +478,9 @@ const STK={
  clip:{w:50,h:110,s:`<path d="M34 20v62a10 10 0 0 1-20 0V14a14 14 0 0 1 28 0v70a18 18 0 0 1-36 0V30" stroke="#909296" stroke-width="5" fill="none" stroke-linecap="round"/>`},
  coffee:{w:100,h:100,s:`<path d="M18 38h54v28a22 22 0 0 1-22 22h-10a22 22 0 0 1-22-22z" fill="#fff" stroke="#22223b" stroke-width="4"/><path d="M72 46h6a10 10 0 0 1 0 20h-6" stroke="#22223b" stroke-width="4" fill="none"/><path d="M22 44h46" stroke="#a0522d" stroke-width="6"/><path d="M36 30q-6-8 0-16M50 30q-6-8 0-16" stroke="#adb5bd" stroke-width="4" fill="none" stroke-linecap="round"/>`},
  cake:{w:100,h:100,s:`<rect x="16" y="50" width="68" height="38" rx="6" fill="#ffc9de"/><path d="M16 60q8 8 17 0t17 0 17 0 17 0" stroke="#fff" stroke-width="5" fill="none"/><rect x="47" y="30" width="6" height="20" fill="#74c0fc"/><path d="M50 14q7 8 0 14-7-6 0-14z" fill="#ffa94d"/><rect x="10" y="86" width="80" height="6" rx="3" fill="#ced4da"/>`},
+ bow:{w:100,h:100,s:`<path fill="#ff8fab" d="M50 46C36 24 10 18 8 36s22 28 42 10zM50 46C64 24 90 18 92 36S72 64 50 46z"/><path fill="#ff8fab" d="M46 50L30 92l10-5 7 9 7-44zM54 50l16 42-10-5-7 9-7-44z"/><path d="M20 34q8-8 18 0M80 34q-8-8-18 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/><circle cx="50" cy="47" r="9" fill="#ff5d8f"/>`},
+ cherries:{w:100,h:100,s:`<path d="M34 64Q40 30 62 12M70 60Q66 34 62 12" stroke="#2f7d32" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M62 12q16-8 26 4-14 8-26-4z" fill="#51cf66"/><circle cx="32" cy="70" r="18" fill="#e03131"/><circle cx="70" cy="66" r="18" fill="#e03131"/><circle cx="26" cy="64" r="5" fill="#fff" opacity=".55"/><circle cx="64" cy="60" r="5" fill="#fff" opacity=".55"/>`},
+ sparkles:{w:100,h:100,s:`<path fill="#ffd43b" d="M40 8q5 30 34 34-29 4-34 34-5-30-34-34 29-4 34-34z"/><path fill="#fab005" d="M78 54q3 14 16 16-13 2-16 16-3-14-16-16 13-2 16-16z"/><path fill="#ffe066" d="M76 8q2 9 10 10-8 1-10 10-2-9-10-10 8-1 10-10z"/>`},
  leaf:{w:100,h:100,s:`<path d="M20 82C14 40 40 12 86 12c2 44-22 72-66 70z" fill="#69db7c"/><path d="M20 82L70 30" stroke="#2b8a3e" stroke-width="4" stroke-linecap="round"/>`}
 };
 const stkSVG=k=>{const t=STK[k];return t?`<svg viewBox="0 0 ${t.w} ${t.h}" preserveAspectRatio="none">${t.s}</svg>`:''};
@@ -456,8 +543,8 @@ function fresh(){const t=new Date();return{v:1,year:t.getFullYear(),
  look:{desk:'#3d405b',font:'Patrick Hand',head:'',ink:'',ring:'#c7c9d3'},
  tplSet:'holidays',monthTpl:{},custom:[],widgets:[],events:[],pages:{},
  set:{finger:true,fingerChosen:false,hol:true,nums:'guide',week:0},
- tool:{t:'pen',c:'#22223b',o:1,sz:{pen:3,pencil:4,brush:7,marker:9,sharpie:5,calli:5,eraser:12,serase:12}},recent:[],last:-1,myStickers:[],myColors:[],pens:[],themes:[],prefs:{}}}
-function migrate(s){const f=fresh(),A=v=>Array.isArray(v)?v:[];if(s.cover&&(s.cover.title==='My Planner'||s.cover.title==null))s.cover={...s.cover,title:'MidnightOnyx'};return{...f,...s,myStickers:A(s.myStickers),myColors:A(s.myColors),pens:A(s.pens),themes:A(s.themes),prefs:s.prefs&&typeof s.prefs==='object'?s.prefs:{},cover:{...f.cover,...s.cover},look:{...f.look,...s.look},set:{...f.set,...s.set},tool:{...f.tool,...s.tool,sz:{...f.tool.sz,...(s.tool||{}).sz}},events:Array.isArray(s.events)?s.events:[],pages:s.pages&&typeof s.pages==='object'?s.pages:{},custom:Array.isArray(s.custom)?s.custom:[],widgets:Array.isArray(s.widgets)?s.widgets:[],monthTpl:s.monthTpl||{}}}
+ tool:{t:'pen',c:'#22223b',o:1,sz:{pen:3,pencil:4,brush:7,marker:9,sharpie:5,calli:5,eraser:12,serase:12}},recent:[],last:-1,extra:{},headImg:{},myStickers:[],myColors:[],pens:[],themes:[],prefs:{}}}
+function migrate(s){const f=fresh(),A=v=>Array.isArray(v)?v:[];if(s.cover&&(s.cover.title==='My Planner'||s.cover.title==null))s.cover={...s.cover,title:'MidnightOnyx'};return{...f,...s,extra:s.extra&&typeof s.extra==='object'?s.extra:{},headImg:s.headImg&&typeof s.headImg==='object'?s.headImg:{},myStickers:A(s.myStickers),myColors:A(s.myColors),pens:A(s.pens),themes:A(s.themes),prefs:s.prefs&&typeof s.prefs==='object'?s.prefs:{},cover:{...f.cover,...s.cover},look:{...f.look,...s.look},set:{...f.set,...s.set},tool:{...f.tool,...s.tool,sz:{...f.tool.sz,...(s.tool||{}).sz}},events:Array.isArray(s.events)?s.events:[],pages:s.pages&&typeof s.pages==='object'?s.pages:{},custom:Array.isArray(s.custom)?s.custom:[],widgets:Array.isArray(s.widgets)?s.widgets:[],monthTpl:s.monthTpl||{}}}
 function seed(){const s=fresh(),t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate(),T=today();
  const plus=k=>fromDn(dn(T)+k);
  s.events=[
@@ -479,10 +566,12 @@ function seed(){const s=fresh(),t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=
 
 /* ---------- state & DOM refs ---------- */
 let S=null,cur=1,curEl=null,selId=null,z=1,tx=0,ty=0,fit=1,W=0,H=0,flipping=false;
-const PAGES=['cover',...Array.from({length:12},(_,m)=>[`c${m}`,`n${m}`]).flat(),'back'];
+let PAGES=[],XM={};
+function buildPages(){PAGES=['cover'];XM={};for(let m=0;m<12;m++){PAGES.push('c'+m,'n'+m);(S.extra[S.year+'-'+m]||[]).forEach((p,i)=>{XM['x'+p.id]={m,i};PAGES.push('x'+p.id)})}PAGES.push('back')}
+const xinfo=id=>{const r=XM[id];return r?(S.extra[S.year+'-'+r.m]||[])[r.i]||null:null};
 const stage=$('#stage'),book=$('#book'),sh=$('#sheet'),scrim=$('#scrim');
 const curId=()=>PAGES[cur];
-const monthOf=id=>/^[cn]\d+$/.test(id)?+id.slice(1):null;
+const monthOf=id=>/^[cn]\d+$/.test(id)?+id.slice(1):XM[id]?XM[id].m:null;
 const pkey=id=>S.year+'-'+id;
 const pdata=id=>{const k=pkey(id);if(!S.pages[k])S.pages[k]={s:[],i:[]};return S.pages[k]};
 function tplFor(m){const id=S.monthTpl[m]||(S.tplSet==='holidays'?HOL[m]:S.tplSet==='seasons'?SEA(m):S.tplSet);return TPL[id]||S.custom.find(c=>c.id===id)||TPL[HOL[m]]}
@@ -500,11 +589,49 @@ function calHTML(m,st){
   const box=S.set.nums==='print'?`<div class="wbox p">${d}</div>`:S.set.nums==='guide'?`<div class="wbox g">${d}</div>`:'<div class="wbox"></div>';
   cells+=`<div class="cell${s===t?' today':''}" data-d="${s}">${box}${h?`<div class="hol">${esc(h)}</div>`:''}<div class="evs">${show.map(e=>`<div class="chip${isDone(e,s)?' done':''}" style="--c:${col(e.color)}">${e.time?`<i>${fmtT(e.time)}</i> `:''}${esc(e.title)}</div>`).join('')}${oc.length>show.length?`<div class="more">+${oc.length-show.length} more</div>`:''}</div></div>`}
  const wds=Array.from({length:7},(_,i)=>WDN[(i+S.set.week)%7].slice(0,3));
- return `${motifSVG(st,m)}<div class="mname" style="font-size:${fs}px">${name}</div><div class="myear" style="top:${52+fs}px">${y}</div><div class="wd">${wds.map(w=>`<div>${w}</div>`).join('')}</div><div class="grid" style="grid-template-rows:repeat(${rows},minmax(0,1fr))">${cells}</div>`}
-const notesHTML=(m,st)=>`${motifSVG(st,m,true)}<div class="mname" style="font-size:66px">Notes</div><div class="myear" style="top:120px">${MON[m]} ${S.year}</div><div class="lines pat-lines"></div>`;
+ return `${headArt(st,m)}<div class="mname" style="font-size:${fs}px">${name}</div><div class="myear" style="top:${52+fs}px">${y}</div><div class="wd">${wds.map(w=>`<div>${w}</div>`).join('')}</div><div class="grid" style="grid-template-rows:repeat(${rows},minmax(0,1fr))">${cells}</div>`}
+const notesHTML=(m,st)=>`${headArt(st,m,true)}<div class="mname" style="font-size:66px">Notes</div><div class="myear" style="top:120px">${MON[m]} ${S.year}</div><div class="lines pat-lines"></div>`;
 function coverHTML(back){const c=S.cover,ph=safeImg(c.photo);
  return `<div class="cov" style="--cc:${col(c.color)}"><div class="cpat cp-${esc(c.pattern)}"></div>${back?`<div class="cback">${esc(c.title)} · ${S.year}</div>`:`${ph?`<div class="cphoto"><img src="${ph}" alt=""></div>`:''}<div class="cplate${ph?' up':''}" style="font-family:'${font(c.font)}',serif;color:${col(c.ink,'#fff')}"><div class="ct">${esc(c.title)}</div><div class="cs">${esc(c.sub)}</div></div><div class="copen">Swipe or tap to open</div>${c.binding==='band'?'<div class="cband"></div>':''}`}</div>`}
-function paperHTML(id){const m=monthOf(id),st=styleFor(m);return id[0]==='c'?calHTML(m,st):notesHTML(m,st)}
+function paperHTML(id){const m=monthOf(id),st=styleFor(m);return id[0]==='c'?calHTML(m,st):id[0]==='n'?notesHTML(m,st):extraHTML(id,m,st)}
+const PAPERS=[['lines','Lined'],['dots','Dot grid'],['grid','Graph'],['plain','Blank'],['week','Weekly'],['day','Daily']];
+const fmtShort=s=>{const p=pd(s);return `${MON[p.m].slice(0,3)} ${p.d}`};
+const weekStart=s=>fromDn(dn(s)-((dow(s)-S.set.week+7)%7));
+function xtitle(id){const x=xinfo(id),r=XM[id];if(!x)return 'Page';const d=x.d||today();if(x.p==='week')return 'Week of '+fmtShort(weekStart(d));if(x.p==='day')return `${WDN[dow(d)].slice(0,3)}, ${fmtShort(d)}`;return x.t||`Page ${r.i+2}`}
+const xlabel=id=>{const x=xinfo(id);return x&&(x.p==='week'||x.p==='day')?xtitle(id):`${MON[monthOf(id)].slice(0,3)} · ${xtitle(id)}`};
+const headFor=m=>(S.headImg&&(S.headImg[m]||S.headImg.all))||null;
+function headArt(st,m,small){const h=headFor(m);if(h&&safeImg(h.src))return `<div class="himg${h.clear?' clear':''}${small?' small':''}"><img src="${safeImg(h.src)}" alt=""></div>`;
+ return motifSVG(st,m,small)+(st.himg&&safeImg(st.himg)?`<img class="hdraw${small?' small':''}" src="${safeImg(st.himg)}" alt="">`:'')}
+const chipH=(e,s)=>`<div class="chip${isDone(e,s)?' done':''}" style="--c:${col(e.color)}">${e.time?`<i>${fmtT(e.time)}</i> `:''}${esc(e.title)}</div>`;
+function extraHTML(id,m,st){const x=xinfo(id)||{p:'lines'};if(x.p==='week')return weekHTML(x,m,st);if(x.p==='day')return dayHTML(x,m,st);
+ return `${headArt(st,m,true)}<div class="mname" style="font-size:58px">${esc(xtitle(id))}</div><div class="myear" style="top:112px">${MON[m]} ${S.year}</div><div class="lines xp${x.p==='plain'?'':' pat-'+(PATTERNS.includes(x.p)?x.p:'lines')}"></div>`}
+function weekHTML(x,m,st){const s0=weekStart(x.d||ds(S.year,m,1)),t=today();let rows='';
+ for(let i=0;i<7;i++){const s=fromDn(dn(s0)+i),p=pd(s),h=S.set.hol?holidays(p.y)[s]:'',oc=occursOn(s);
+  rows+=`<div class="wrow${s===t?' today':''}" data-d="${s}"><div class="wdate"><b>${WDN[dow(s)].slice(0,3)}</b><span>${p.d}</span>${p.m!==m?`<small>${MON[p.m].slice(0,3)}</small>`:''}</div><div class="wbody">${h?`<div class="hol2">${esc(h)}</div>`:''}<div class="evs">${oc.slice(0,3).map(e=>chipH(e,s)).join('')}${oc.length>3?`<div class="more">+${oc.length-3} more</div>`:''}</div></div></div>`}
+ return `${headArt(st,m,true)}<div class="mname" style="font-size:48px">Week of ${fmtShort(s0)}</div><div class="myear" style="top:98px">${pd(s0).y}</div><div class="wk">${rows}</div>`}
+function dayHTML(x,m,st){const s=x.d||ds(S.year,m,1),p=pd(s),oc=occursOn(s),h=S.set.hol?holidays(p.y)[s]:'',hr=e=>e.time?+e.time.slice(0,2):-1;
+ const allDay=oc.filter(e=>hr(e)<6||hr(e)>22);let hrs='';
+ for(let H=6;H<=22;H++)hrs+=`<div class="hr"><span>${H%12||12}${H<12?'am':'pm'}</span><div class="evs">${oc.filter(e=>hr(e)===H).map(e=>chipH(e,s)).join('')}</div></div>`;
+ const bx=n=>Array.from({length:n},()=>'<div class="tl"><span class="bx"></span></div>').join('');
+ return `${headArt(st,m,true)}<div class="mname" style="font-size:52px">${WDN[dow(s)]}</div><div class="myear" style="top:98px">${MON[p.m]} ${p.d}, ${p.y}${h?' · '+esc(h):''}</div><div class="dleft" data-d="${s}"><div class="dall"><b>All day</b><div class="evs">${allDay.map(e=>chipH(e,s)).join('')}</div></div>${hrs}</div><div class="dright"><b>Top 3</b>${bx(3)}<b>To do</b>${bx(6)}<b>Notes</b><div class="dnotes"></div></div>`}
+function openPage(){const id=curId(),m=monthOf(id),x=id[0]==='x'?xinfo(id):null;
+ if(m==null){toast('Open a month first, then add pages to it.');return}
+ const t=today(),tp=pd(t),def=tp.y===S.year&&tp.m===m?t:ds(S.year,m,1),st=styleFor(m);
+ openSheet('Pages',`<p class="sub">You're on <b>${esc($('#plabel').textContent)}</b>.</p>
+ <h3 style="margin-top:6px">Add a page after this one</h3>
+ <div class="tiles">${PAPERS.map(([k,l])=>`<button class="tile" data-addp="${k}"><div class="pv pv-${k} pat-${k}" style="--rl:color-mix(in srgb,${col(st.ink)} 26%,transparent);background-color:${col(st.paper)}"></div><div class="nm">${l}</div></button>`).join('')}</div>
+ <label class="fld"><span>Date for weekly and daily pages</span><input type="date" id="pg-d" value="${def}"></label>
+ ${x?`<h3>This page</h3>${x.p==='week'||x.p==='day'?`<label class="fld"><span>${x.p==='week'?'Any day in the week':'Date'}</span><input type="date" id="pg-cd" value="${x.d||def}"></label>`:`<label class="fld"><span>Page title</span><input type="text" id="pg-t" value="${esc(x.t||'')}" maxlength="30" placeholder="${esc(xtitle(id))}"></label><div class="fld"><span>Paper</span>${chOpts('pgp',PAPERS.slice(0,4),x.p)}</div>`}
+ <div class="row"><button class="btn dan" data-a="pdel">Delete this page…</button></div><div id="pg-out"></div>`:'<p class="sub">The calendar and notes pages always stay. Pages you add can be renamed or deleted.</p>'}`,sh=>{
+ pickCb=(n,v)=>{if(n==='pgp'&&x){x.p=v;save();refreshPaper()}};
+ sh.oninput=e=>{if(e.target.id==='pg-t'&&x){x.t=e.target.value.trim();save();refreshPaper();updLabel()}};
+ sh.onchange=e=>{if(e.target.id==='pg-cd'&&x&&e.target.value){x.d=e.target.value;save();refreshPaper();updLabel()}};
+ sh.onclick=e=>{const ad=e.target.closest('[data-addp]'),b=e.target.closest('[data-a]');
+  if(ad){const k=ad.dataset.addp,key=S.year+'-'+m,list=S.extra[key]||(S.extra[key]=[]),np={id:uid(),p:k,t:''};if(k==='week'||k==='day')np.d=$('#pg-d').value||def;
+   list.splice(x?XM[id].i+1:0,0,np);buildPages();save();closeSheet();goTo(PAGES.indexOf('x'+np.id),1);toast('Page added');return}
+  if(!b)return;
+  if(b.dataset.a==='pdel'){$('#pg-out').innerHTML='<p class="sub">Delete this page and everything written or stuck on it? This can\'t be undone.</p><div class="row"><button class="btn dan" data-a="pdel2">Yes, delete it</button></div>';return}
+  if(b.dataset.a==='pdel2'){const r=XM[id];S.extra[S.year+'-'+r.m].splice(r.i,1);delete S.pages[pkey(id)];buildPages();cur=Math.max(0,cur-1);save();rebuildCurrent();closeSheet();toast('Page deleted')}}})}
 function buildPage(id){const el=document.createElement('div');el.className='page';el.dataset.id=id;
  if(id==='cover'||id==='back')el.innerHTML=coverHTML(id==='back');
  else{el.style.cssText=styleVars(styleFor(monthOf(id)));el.innerHTML=`<div class="paper">${paperHTML(id)}</div><div class="items"></div><canvas class="ink"></canvas><canvas class="live"></canvas>`}
@@ -568,11 +695,11 @@ function itemHTML(it,sel){
   case 'photo':inner=`<div class="ph fr-${['polaroid','plain','round','tape'].includes(it.fr)?it.fr:'polaroid'}"><img src="${safeImg(it.src)}" alt="">${it.fr==='polaroid'&&it.cap?`<div class="cap">${esc(it.cap)}</div>`:''}</div>`;break;
   case 'text':inner=`<div class="tx" style="font-family:'${font(it.font)}',cursive;color:${col(it.color)};font-size:${+it.fs||30}px">${esc(it.txt)}</div>`;break;
   default:inner=`<div class="note shape-${['square','round','fold','tape','torn','circle'].includes(it.shape)?it.shape:'square'}" style="background:${col(it.bg,'#ffec99')};color:${col(it.color)};font-family:'${font(it.font)}',cursive;font-size:${+it.fs||24}px">${it.title?`<b>${esc(it.title)}</b>`:''}${it.k==='todo'?(it.list||[]).map((r,i)=>`<div class="tr${r.d?' on':''}" data-ti="${i}"><span class="cb${r.d?' on':''}"></span><span>${esc(r.t)}</span></div>`).join(''):esc(it.txt||'')}</div>`}
- return `<div class="it it-${esc(it.k)}${sel?' sel':''}" data-id="${esc(it.id)}" style="${st}">${inner}${sel?'<div class="hs h-rot"></div><div class="hs h-size"></div>':''}</div>`}
+ return `<div class="it it-${esc(it.k)}${sel?' sel':''}${it.pinned?' pinned':''}" data-id="${esc(it.id)}" style="${st}">${inner}${it.pinned?'<button class="pinb" data-unpin aria-label="Pinned. Tap to unpin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5v7.5" stroke="#6b6b6b" stroke-width="2" stroke-linecap="round"/><path d="M8.5 2.5h7l-1.2 5.2 3.7 3.8v2H6v-2l3.7-3.8z" fill="#e03131" stroke="#a61e1e" stroke-width="1"/><path d="M10.2 4h1.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></button>':''}${sel&&!it.pinned?'<div class="hs h-rot"></div><div class="hs h-size"></div>':''}</div>`}
 function renderItems(el){el=el||curEl;const L=$('.items',el);if(!L)return;const d=pdata(el.dataset.id);
  let h=[...d.i].sort((a,b)=>(a.z||0)-(b.z||0)).map(it=>itemHTML(it,it.id===selId)).join('');
  const s=d.i.find(o=>o.id===selId);
- if(s){const ed=['note','todo','text','photo'].includes(s.k);h+=`<div class="iact" style="left:${clamp(s.x,10,480)}px;top:${clamp(s.y-140,8,980)}px">${ed?'<span data-ia="edit">Edit</span>':''}<span data-ia="front">To front</span><span data-ia="copy">Copy</span><span class="d" data-ia="del">Delete</span></div>`}
+ if(s){const ed=['note','todo','text','photo'].includes(s.k);h+=s.pinned?(ed?`<div class="iact" style="left:${clamp(s.x,10,560)}px;top:${clamp(s.y-140,8,980)}px"><span data-ia="edit">Edit</span><span class="pinfo">Pinned. Tap the pin to unpin.</span></div>`:''):`<div class="iact" style="left:${clamp(s.x,10,250)}px;top:${clamp(s.y-140,8,980)}px">${ed?'<span data-ia="edit">Edit</span>':''}<span data-ia="pin">Pin</span><span data-ia="front">To front</span><span data-ia="copy">Copy</span><span class="d" data-ia="del">Delete</span></div>`}
  L.innerHTML=h}
 const findItem=id=>pdata(curId()).i.find(o=>o.id===id);
 function viewCenter(){const r=book.getBoundingClientRect(),s=stage.getBoundingClientRect(),k=r.width/800;return[clamp((s.left+s.width/2-r.left)/k,140,660),clamp((s.top+s.height/2-r.top)/k,200,860)]}
@@ -581,7 +708,9 @@ function addItem(it){const id=curId();if(id==='cover'||id==='back'){goTo(PAGES.i
  pushUndo(id);d.i.push(it);setTool('hand');selId=it.id;renderItems();save()}
 function itemAct(a){const id=curId(),d=pdata(id),it=d.i.find(o=>o.id===selId);if(!it)return;
  if(a==='edit'){editItem(it);return}
+ if(it.pinned&&a!=='front'){toast('Unpin it first. Tap the red pin.');return}
  pushUndo(id);
+ if(a==='pin'){it.pinned=true;toast('Pinned in place. Tap the red pin to unpin.')}
  if(a==='front')it.z=Math.max(...d.i.map(o=>o.z||0))+1;
  if(a==='copy'){const c={...it,list:it.list?it.list.map(r=>({...r})):undefined,id:uid(),x:it.x+30,y:it.y+30,z:Math.max(...d.i.map(o=>o.z||0))+1};d.i.push(c);selId=c.id}
  if(a==='del'){d.i=d.i.filter(o=>o!==it);selId=null}
@@ -600,7 +729,7 @@ function zoomBy(f){const s=stage.getBoundingClientRect();zoomAt(z*f,s.left+s.wid
 new ResizeObserver(()=>layout()).observe(stage);
 
 /* ---------- page turning ---------- */
-function updLabel(){const id=curId(),m=monthOf(id);$('#plabel').textContent=id==='cover'?'Cover':id==='back'?'Back cover':id[0]==='c'?`${MON[m]} ${S.year}`:`${MON[m]} notes`;
+function updLabel(){const id=curId(),m=monthOf(id);$('#plabel').textContent=id==='cover'?'Cover':id==='back'?'Back cover':id[0]==='c'?`${MON[m]} ${S.year}`:id[0]==='n'?`${MON[m]} notes`:xlabel(id);
  $('#b-prev').disabled=cur===0;$('#b-next').disabled=id==='back';updUR()}
 /* page turning: the page peels back under the finger, showing its back and a soft shadow */
 const PW=800,PH=1060,RECT=[[0,0],[PW,0],[PW,PH],[0,PH]];
@@ -611,10 +740,10 @@ function clipConvex(pl,cv){let cx=0,cy=0;cv.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=
 const polyCss=pl=>pl.length>2?`polygon(${pl.map(p=>`${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')})`:'polygon(0 0,0 0,0 0)';
 const stripAt=(el,M,ang)=>{el.style.transform=`translate(${M[0].toFixed(1)}px,${M[1].toFixed(1)}px) rotate(${ang.toFixed(4)}rad) translate(0,-1500px)`};
 let curl=null;
-function nextTarget(d){if(d>0&&curId()==='n11')return{idx:PAGES.indexOf('c0'),dy:1};const i=cur+d;return i<0||i>=PAGES.length?null:{idx:i,dy:0}}
+function nextTarget(d){if(d>0&&cur>0&&PAGES[cur+1]==='back')return{idx:PAGES.indexOf('c0'),dy:1};const i=cur+d;return i<0||i>=PAGES.length?null:{idx:i,dy:0}}
 const backColor=T=>$('.cov',T)?'#efe9df':(T.style.getPropertyValue('--pp')||'#fffdf8');
 function curlStart(dir,sy,tg){tg=tg||nextTarget(dir);if(!tg||flipping||tg.idx===cur&&!tg.dy)return false;
- const oldSub=S.cover.sub;if(tg.dy){S.year+=tg.dy;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(S.year)}
+ const oldSub=S.cover.sub;if(tg.dy){S.year+=tg.dy;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(S.year);buildPages()}
  selId=null;z=1;tx=ty=0;apply(true);
  const old=curEl,nu=buildPage(PAGES[tg.idx]),prevCur=cur;
  if(dir>0)book.insertBefore(nu,old);else book.insertBefore(nu,old.nextSibling);
@@ -649,10 +778,10 @@ function curlFinish(commit,fast){const c=curl;if(!c)return;const cy=c.C[1],to=(c
  const dist=Math.abs(to[0]-c.P[0])/(2*PW);animCurl(to,Math.max(150,(fast?360:600)*dist),0,()=>curlDone(commit))}
 function curlDone(commit){const c=curl;if(!c)return;curl=null;c.fl.remove();c.cs.remove();c.ts.remove();c.T.style.clipPath='';c.T.style.zIndex='';
  if(commit){c.old.remove();S.last=cur;save();if(c.dy)toast(`Welcome to ${S.year}`)}
- else{c.nu.remove();cur=c.prevCur;curEl=c.old;if(c.dy){S.year-=c.dy;S.cover.sub=c.oldSub}}
+ else{c.nu.remove();cur=c.prevCur;curEl=c.old;if(c.dy){S.year-=c.dy;S.cover.sub=c.oldSub;buildPages()}}
  updLabel();flipping=false}
 function goTo(idx,dir,tg){idx=clamp(idx,0,PAGES.length-1);tg=tg||{idx,dy:0};if((idx===cur&&!tg.dy)||flipping)return;dir=dir||(idx>cur?1:-1);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(tg.dy){S.year+=tg.dy;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(S.year)}selId=null;z=1;tx=ty=0;apply(true);const nu=buildPage(PAGES[idx]);book.replaceChild(nu,curEl);cur=idx;S.last=idx;curEl=nu;mountPage(nu);updLabel();save();return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(tg.dy){S.year+=tg.dy;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(S.year);buildPages()}selId=null;z=1;tx=ty=0;apply(true);const nu=buildPage(PAGES[idx]);book.replaceChild(nu,curEl);cur=idx;S.last=idx;curEl=nu;mountPage(nu);updLabel();save();return}
  if(!curlStart(dir,PH,tg))return;animCurl(dir>0?[-PW,PH]:[PW,PH],720,230,()=>curlDone(true))}
 const turn=d=>{const tg=nextTarget(d);if(tg)goTo(tg.idx,d,tg)};
 
@@ -669,7 +798,7 @@ stage.addEventListener('pointerdown',e=>{
  if(P.size>2)return;
  down={x:e.clientX,y:e.clientY,t:Date.now(),target:e.target,type:e.pointerType,id:e.pointerId};
  const id=curId(),drawable=id!=='cover'&&id!=='back',tool=S.tool.t;
- if(drawable&&(tool==='hand'||e.target.closest('.iact'))&&itemStart(e)){mode='item';return}
+ if(drawable&&(tool==='hand'||e.target.closest('.iact')||(e.pointerType==='touch'&&!S.set.finger))&&itemStart(e)){mode='item';return}
  const allowed=e.pointerType!=='touch'||S.set.finger;
  if(drawable&&tool!=='hand'&&allowed&&onPage(e,e.pointerType==='touch'?34:0)){mode='draw';startStroke(e);return}
  mode='nav';g={tx0:tx,ty0:ty}});
@@ -694,7 +823,7 @@ stage.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
 function tapAt(t){const id=curId();
  if(id==='cover'){turn(1);return}if(id==='back'){turn(-1);return}
- const c=t.closest&&t.closest('.cell[data-d]');if(c){openDay(c.dataset.d);return}
+ const c=t.closest&&t.closest('[data-d]');if(c){openDay(c.dataset.d);return}
  if(selId){selId=null;renderItems()}}
 function startPinch(){const[a,b]=[...P.values()];const s=stage.getBoundingClientRect();const sc=fit*z,ox=(W-800*sc)/2+10*sc,oy=(H-1060*sc)/2,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
  g={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,z0:z,px:(mx-s.left-ox-tx)/sc,py:(my-s.top-oy-ty)/sc,mx0:mx};mode='pinch'}
@@ -738,21 +867,24 @@ function cancelStroke(){const L=live;if(!L)return;cancelAnimationFrame(L.raf);li
 function itemStart(e){const t=e.target;const a=t.closest('[data-ia]');if(a){g={k:'act',a:a.dataset.ia};return true}
  const ie=t.closest('.it');if(!ie)return false;const it=findItem(ie.dataset.id);if(!it)return false;
  const ti=t.closest('[data-ti]');
- if(t.closest('.h-size'))g={k:'size',it,w0:it.w,h0:it.h};
- else if(t.closest('.h-rot'))g={k:'rot',it};
+ if(t.closest('[data-unpin]'))g={k:'unpin',it};
  else if(ti&&it.k==='todo')g={k:'check',it,ti:+ti.dataset.ti};
+ else if(it.pinned)g={k:'pinned',it};
+ else if(t.closest('.h-size'))g={k:'size',it,w0:it.w,h0:it.h,fs0:+it.fs||30};
+ else if(t.closest('.h-rot'))g={k:'rot',it};
  else g={k:'drag',it,x0:it.x,y0:it.y};
- g.moved=false;if(g.k!=='check'&&selId!==it.id){selId=it.id;renderItems()}return true}
+ g.moved=false;if(g.k!=='check'&&g.k!=='unpin'&&selId!==it.id){selId=it.id;renderItems()}return true}
 function itemMove(e){const sc=fit*z,dx=(e.clientX-down.x)/sc,dy=(e.clientY-down.y)/sc;
- if(!g.moved){if(Math.hypot(dx,dy)*sc<5||g.k==='act'||g.k==='check')return;g.moved=true;pushUndo(curId());$('.items',curEl).classList.add('drag')}
+ if(!g.moved){if(Math.hypot(dx,dy)*sc<5||g.k==='act'||g.k==='check'||g.k==='unpin'||g.k==='pinned')return;g.moved=true;pushUndo(curId());$('.items',curEl).classList.add('drag')}
  const it=g.it;
  if(g.k==='drag'){it.x=Math.round(g.x0+dx);it.y=Math.round(g.y0+dy)}
- else if(g.k==='size'){const keep=['emoji','sticker','photo'].includes(it.k);it.w=Math.max(30,Math.round(g.w0+dx));it.h=keep?Math.max(20,Math.round(it.w*g.h0/g.w0)):Math.max(30,Math.round(g.h0+dy))}
+ else if(g.k==='size'){const keep=['emoji','sticker','photo','img','text'].includes(it.k);it.w=Math.max(30,Math.round(g.w0+dx));it.h=keep?Math.max(20,Math.round(it.w*g.h0/g.w0)):Math.max(30,Math.round(g.h0+dy));if(it.k==='text')it.fs=Math.max(10,Math.round(g.fs0*it.w/g.w0))}
  else if(g.k==='rot'){const[px,py]=toPage(e);let a=Math.atan2(py-(it.y+it.h/2),px-(it.x+it.w/2))*180/Math.PI+90;const s=Math.round(a/90)*90;if(Math.abs(a-s)<5)a=s;it.r=Math.round(a)}
  const el=$(`.it[data-id="${CSS.escape(it.id)}"]`,curEl);if(el)el.outerHTML=itemHTML(it,true)}
 function endItemGesture(){if(g&&g.moved){$('.items',curEl).classList.remove('drag');renderItems();save()}g=null}
 function itemEnd(e){const G=g;if(!G)return;
  if(G.k==='act'){g=null;itemAct(G.a);return}
+ if(G.k==='unpin'){g=null;const it=G.it;askConfirm('Unpin this?','It can be moved, resized and deleted again after you unpin it.','Unpin',()=>{pushUndo(curId());it.pinned=false;selId=it.id;renderItems();save();toast('Unpinned')});return}
  if(G.k==='check'){g=null;pushUndo(curId());const r=G.it.list[G.ti];if(r)r.d=!r.d;renderItems();save();return}
  if(G.moved){endItemGesture();return}
  g=null;const now=Date.now();if(lastTap.id===G.it.id&&now-lastTap.t<380){lastTap={id:null,t:0};editItem(G.it)}else lastTap={id:G.it.id,t:now}}
@@ -785,10 +917,10 @@ function setTool(t){S.tool.t=t;if(t!=='hand'&&selId){selId=null;renderItems()}co
 function updTools(){$$('#tools [data-tool]').forEach(b=>{b.classList.toggle('on',b.dataset.tool===S.tool.t);const tp=$('.tip',b);if(tp)tp.style.background=S.tool.c})}
 function updFinger(){const b=$('#b-finger');b.classList.toggle('on',S.set.finger);b.title=S.set.finger?'Finger draws (tap to turn off)':'Finger scrolls (tap to draw with finger)'}
 $('#b-undo').onclick=()=>undoRedo(false);$('#b-redo').onclick=()=>undoRedo(true);
-$('#b-prev').onclick=()=>turn(-1);$('#b-next').onclick=()=>turn(1);
+$('#plabel').onclick=()=>openPage();$('#b-prev').onclick=()=>turn(-1);$('#b-next').onclick=()=>turn(1);
 $('#b-zi').onclick=()=>zoomBy(1.35);$('#b-zo').onclick=()=>zoomBy(1/1.35);$('#zl').onclick=()=>{z=1;apply()};
 $('#b-finger').onclick=()=>{S.set.finger=!S.set.finger;S.set.fingerChosen=true;updFinger();save();toast(S.set.finger?'Your finger draws. Swipe from the page edge to turn pages.':'Your finger turns pages, zooms and taps days.')};
-$('#b-today').onclick=()=>{const t=new Date();if(S.year!==t.getFullYear()){S.year=t.getFullYear();cur=-1;curEl&&curEl.remove();curEl=null;const i=PAGES.indexOf('c'+t.getMonth());cur=i;curEl=buildPage(PAGES[i]);book.insertBefore(curEl,$('#rings'));mountPage(curEl);updLabel()}else goTo(PAGES.indexOf('c'+t.getMonth()));setTimeout(()=>openDay(today()),flipping?780:0)};
+$('#b-today').onclick=()=>{const t=new Date();if(S.year!==t.getFullYear()){S.year=t.getFullYear();buildPages();cur=-1;curEl&&curEl.remove();curEl=null;const i=PAGES.indexOf('c'+t.getMonth());cur=i;curEl=buildPage(PAGES[i]);book.insertBefore(curEl,$('#rings'));mountPage(curEl);updLabel()}else goTo(PAGES.indexOf('c'+t.getMonth()));setTimeout(()=>openDay(today()),flipping?780:0)};
 $('#b-add').onclick=()=>openAdd();$('#b-contents').onclick=()=>openContents();$('#b-tpl').onclick=()=>openTemplates();$('#b-book').onclick=()=>openBook();$('#b-help').onclick=()=>openHelp();
 addEventListener('keydown',e=>{if(!scrim.hidden){if(e.key==='Escape')closeSheet();return}if(/input|textarea|select/i.test(e.target.tagName))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undoRedo(e.shiftKey);return}
@@ -798,7 +930,7 @@ addEventListener('keydown',e=>{if(!scrim.hidden){if(e.key==='Escape')closeSheet(
 let pickCb=null;
 function openSheet(title,html,bind){sh.innerHTML=`<div class="sh-h"><h2>${esc(title)}</h2><button class="ib" data-close aria-label="Close">${IC.x}</button></div><div class="sh-b">${html}</div>`;
  scrim.hidden=false;sh.onclick=null;sh.oninput=null;sh.onchange=null;pickCb=null;$('[data-close]',sh).addEventListener('click',closeSheet);bind&&bind(sh);$('.sh-b',sh).scrollTop=0}
-function closeSheet(){scrim.hidden=true;sh.innerHTML='';pickCb=null}
+function closeSheet(){sh.classList.remove('small');scrim.hidden=true;sh.innerHTML='';pickCb=null}
 scrim.addEventListener('pointerdown',e=>{if(e.target===scrim)closeSheet()});
 sh.addEventListener('click',e=>{const b=e.target.closest('.opts [data-v]');if(!b)return;const o=b.closest('.opts');$$('[data-v]',o).forEach(x=>x.classList.toggle('on',x===b));o.dataset.val=b.dataset.v;pickCb&&pickCb(o.dataset.name,b.dataset.v)});
 sh.addEventListener('input',e=>{if(e.target.matches('.opts input[type=color]')){const o=e.target.closest('.opts');$$('[data-v]',o).forEach(x=>x.classList.remove('on'));o.dataset.val=e.target.value;pickCb&&pickCb(o.dataset.name,e.target.value)}});
@@ -806,6 +938,7 @@ const ov=n=>{const o=$(`.opts[data-name="${n}"]`,sh);return o?o.dataset.val:''};
 const swOpts=(n,list,v,custom=true)=>`<div class="opts" data-name="${n}" data-val="${esc(v)}">${list.map(c=>`<button type="button" class="sw${c===v?' on':''}" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}${custom?`<label class="sw cust"><input type="color" value="${/^#[0-9a-f]{6}$/i.test(v)?v:'#888888'}" aria-label="Any colour"></label>`:''}</div>`;
 const chOpts=(n,list,v)=>`<div class="opts" data-name="${n}" data-val="${esc(v)}">${list.map(([k,l])=>`<button type="button" class="chipo${k===v?' on':''}" data-v="${k}">${esc(l)}</button>`).join('')}</div>`;
 const fontSel=(id,v,extra)=>`<div class="opts fontg" data-name="${id}" data-val="${esc(v||'')}">${extra?`<button type="button" class="fo${v?'':' on'}" data-v="">${esc(extra)}</button>`:''}${FONTS.map(f=>`<button type="button" class="fo${f===v?' on':''}" data-v="${f}" style="font-family:'${f}',cursive">${f}</button>`).join('')}</div>`;
+function askConfirm(title,msg,ok,onOk){openSheet(title,`<p class="sub" style="font-size:17px">${esc(msg)}</p><div class="row"><button class="btn pri" data-yes>${esc(ok)}</button><button class="btn" data-no>Cancel</button></div>`,sh=>{sh.classList.add('small');$('[data-yes]',sh).onclick=()=>{closeSheet();onOk()};$('[data-no]',sh).onclick=closeSheet})}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3600)}
 
 /* simple how-to guide */
@@ -818,9 +951,10 @@ function openHelp(){const st=(ic,t,p)=>`<div class="step"><span class="si">${ic}
  ${st(IC.hand,'Add plans','Tap the hand, then tap any day. Choose Add event or task. You can make it repeat every day, week, month or year.')}
  ${st(IC.plus,'Stickers, photos and notes','Tap + to add stickers, emoji, photos, sticky notes and to-do lists.')}
  ${st(IC.smile,'Your own stickers','Press and hold a sticker or cut-out photo and choose Copy. Then tap +, then Stickers & emoji, tap the box at the top and choose Paste. It saves to My stickers.')}
- ${st(IC.hand,'Move things around','With the hand picked, drag a sticker or note. The corner dot makes it bigger, the top dot turns it, and a double tap edits it.')}
- ${st(IC.tpl,'Change the month style','Tap the paint palette for holiday and seasonal looks.')}
- ${st(IC.book,'Make it yours','Tap the book button to change the cover, colours, fonts and more.')}
+ ${st(IC.hand,'Move things around','With the hand picked (or with your finger while you write with the Pencil), drag a sticker, note or photo. The corner dot resizes it, the top dot turns it, a double tap edits it, and Delete removes it. Tap Pin to lock it in place; tap the red pin to unlock it.')}
+ ${st(IC.grid,'Add pages','Tap the page name at the bottom (like "December notes") to add lined, dotted, graph, blank, weekly or daily pages.')}
+ ${st(IC.tpl,'Change the month style','Tap the paint palette. Every month has 10 themes. You can also draw your own theme or put your photo at the top of a month.')}
+ ${st(IC.book,'Make it yours','Tap the book button to change the cover, colours, fonts, desk photo and more.')}
  ${st(IC.zi,'Zoom','Pinch with two fingers, or use the magnifying glass buttons.')}
  <button class="btn pri wide" data-close2>Got it</button>`,sh=>{$('[data-close2]',sh).onclick=closeSheet})}
 
@@ -956,58 +1090,103 @@ function photoEditor(it){openSheet('Photo',`<div class="fld"><span>Frame</span>$
 /* contents */
 function openContents(){const mini=m=>{const st=styleFor(m);return `<div class="pv" style="background:${col(st.paper)}"><svg viewBox="430 0 370 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${motifShapes(st,m*97+3,7)}</svg><span style="font-family:'${font(st.head)}',cursive;color:${col(st.ink)}">${MON[m].slice(0,3)}</span></div>`};
  openSheet('Months',`<div class="row" style="justify-content:space-between"><button class="btn" data-y="-1" aria-label="Previous year">${'‹'} ${S.year-1}</button><b style="font-size:22px">${S.year}</b><button class="btn" data-y="1" aria-label="Next year">${S.year+1} ${'›'}</button></div>
- <div class="mgrid">${MON.map((n,m)=>`<div class="tile"><button class="tile" style="box-shadow:none;border:0" data-go="c${m}">${mini(m)}<div class="nm">${n}</div></button><div class="tacts"><button class="btn" data-go="n${m}">Notes</button></div></div>`).join('')}</div>
+ <div class="mgrid">${MON.map((n,m)=>`<div class="tile"><button class="tile" style="box-shadow:none;border:0" data-go="c${m}">${mini(m)}<div class="nm">${n}</div></button><div class="tacts"><button class="btn" data-go="n${m}">Notes</button>${(S.extra[S.year+'-'+m]||[]).map(p=>`<button class="btn" data-go="x${p.id}">${esc(xtitle('x'+p.id))}</button>`).join('')}</div></div>`).join('')}</div>
  <div class="row"><button class="btn" data-go="cover">Front cover</button><button class="btn" data-go="back">Back cover</button></div>`,sh=>{
  sh.onclick=e=>{const y=e.target.closest('[data-y]'),gb=e.target.closest('[data-go]');
   if(y){setYear(S.year+ +y.dataset.y);openContents();return}
   if(gb){closeSheet();goTo(PAGES.indexOf(gb.dataset.go))}}})}
-function setYear(y){S.year=clamp(y,1990,2200);S.cover.sub=/^\d{4}$/.test(S.cover.sub)?String(S.year):S.cover.sub;save();rebuildCurrent()}
+function setYear(y){const id=curId(),m=monthOf(id);S.year=clamp(y,1990,2200);S.cover.sub=/^\d{4}$/.test(S.cover.sub)?String(S.year):S.cover.sub;buildPages();let i=PAGES.indexOf(id);if(i<0)i=m==null?1:PAGES.indexOf('c'+m);cur=i;save();rebuildCurrent()}
 
 /* templates */
 const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+const strokesClean=(a,max,pts)=>Array.isArray(a)?a.filter(s=>s&&DRAW_TOOLS.includes(s.t)&&Array.isArray(s.p)).slice(0,max).map(s=>({t:s.t,c:col(s.c),w:clamp(+s.w||3,1,40),o:clamp(+s.o||1,.05,1),s:s.s|0,p:s.p.slice(0,pts).map(Number).map(v=>isFinite(v)?Math.round(v*10)/10:0)})):undefined;
+function renderHeader(hs){const c=document.createElement('canvas');c.width=1600;c.height=380;c._k=2;const x=ctxOf(c,true);for(const s of hs)drawStroke(x,s);return c.toDataURL('image/png')}
+const TAGS=[['any','Any month'],...MON.map((n,i)=>['m'+i,n]),['holiday','A holiday'],['season','A season']];
 function cleanTpl(t){if(!t||typeof t!=='object')return null;
- const o={name:String(t.name||'Shared template').slice(0,40),grp:'Mine',paper:col(t.paper,'#ffffff'),ink:col(t.ink),accent:col(t.accent,'#5b4bd6'),accent2:col(t.accent2,'#adb5bd'),pattern:PATTERNS.includes(t.pattern)?t.pattern:'lines',motif:MOTIF[t.motif]?t.motif:'none',head:font(t.head)};
+ const o={name:String(t.name||'Shared template').slice(0,40),grp:'Mine',paper:col(t.paper,'#ffffff'),ink:col(t.ink),accent:col(t.accent,'#5b4bd6'),accent2:col(t.accent2,'#adb5bd'),pattern:PATTERNS.includes(t.pattern)?t.pattern:'lines',motif:MOTIF[t.motif]?t.motif:'none',head:font(t.head),tag:TAGS.some(([k])=>k===t.tag)?t.tag:'any'};
  if(Array.isArray(t.items))o.items=t.items.filter(i=>i&&['emoji','sticker','note','todo','text'].includes(i.k)).slice(0,40).map(i=>({k:i.k,x:+i.x||0,y:+i.y||0,w:clamp(+i.w||60,10,800),h:clamp(+i.h||60,10,1060),r:+i.r||0,z:i.z|0,ch:i.k==='emoji'?String(i.ch||'').slice(0,12):undefined,key:STK[i.key]?i.key:undefined,bg:i.bg,color:i.color,font:i.font,shape:i.shape,fs:+i.fs||undefined,title:i.title?String(i.title).slice(0,60):'',txt:i.txt?String(i.txt).slice(0,1000):'',list:Array.isArray(i.list)?i.list.slice(0,30).map(r=>({t:String(r.t||'').slice(0,100),d:false})):undefined}));
- if(Array.isArray(t.strokes))o.strokes=t.strokes.filter(s=>s&&DRAW_TOOLS.includes(s.t)&&Array.isArray(s.p)).slice(0,600).map(s=>({t:s.t,c:col(s.c),w:clamp(+s.w||3,1,40),o:clamp(+s.o||1,.05,1),s:s.s|0,p:s.p.slice(0,30000).map(Number).map(v=>isFinite(v)?v:0)}));
+ const sk=strokesClean(t.strokes,600,30000);if(sk)o.strokes=sk;
+ const hs=strokesClean(t.hstrokes,400,20000);if(hs&&hs.length){o.hstrokes=hs;o.himg=safeImg(t.himg)||renderHeader(hs)}
  return o}
 function applyTpl(id,all){const t=TPL[id]||S.custom.find(c=>c.id===id);if(!t)return;const m=monthOf(curId())??new Date().getMonth();
  if(all){S.tplSet=id;S.monthTpl={}}else S.monthTpl[m]=id;
  if(t.items||t.strokes){for(const mm of all?MON.map((_,i)=>i):[m]){const d=pdata('c'+mm);if(curId()==='c'+mm)pushUndo('c'+mm);if(t.items)d.i=[...d.i,...t.items.map(i=>({...i,id:uid(),list:i.list?i.list.map(r=>({...r})):undefined}))];if(t.strokes)d.s=[...d.s,...t.strokes.map(s=>({...s,p:[...s.p]}))]}}
  save();rebuildCurrent();toast(`${t.name} applied to ${all?'every month':MON[m]}`)}
-function openTemplates(scope){scope=scope||S.prefs.tplScope||'one';if(S.prefs.tplScope!==scope){S.prefs.tplScope=scope;save()}const m=monthOf(curId())??new Date().getMonth(),act=tplId(m);
- const tile=(id,t,mine)=>`<div class="tile${id===act?' on':''}"><button class="tile" style="box-shadow:none;border:0" data-t="${esc(id)}"><div class="pv" style="background:${col(t.paper)}"><svg viewBox="430 0 370 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${motifShapes({...t,accent:col(t.accent),accent2:col(t.accent2)},m*97+3,7)}</svg><span style="font-family:'${font(t.head)}',cursive;color:${col(t.ink)}">${MON[m].slice(0,3)}</span></div><div class="nm">${esc(t.name)}</div></button>${mine?`<div class="tacts"><button class="btn" data-share="${esc(id)}">Share</button><button class="btn" data-del="${esc(id)}">Delete</button></div>`:''}</div>`;
+let headTarget=null;
+async function headFromBlob(f){const u=URL.createObjectURL(f);try{const im=await loadImage(u);const k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);let clear=false;try{const d=x.getImageData(0,0,w,h).data;for(let i=3;i<d.length;i+=16)if(d[i]<240){clear=true;break}}catch(_){}return{src:clear?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.86),clear}}finally{URL.revokeObjectURL(u)}}
+function openTemplates(scope,bm){scope=scope||S.prefs.tplScope||'one';if(S.prefs.tplScope!==scope){S.prefs.tplScope=scope;save()}const m=monthOf(curId())??new Date().getMonth(),act=tplId(m);bm=bm??m;
+ const tagName=k=>(TAGS.find(t=>t[0]===k)||['',''])[1];
+ const tile=(id,t,mine)=>`<div class="tile${id===act?' on':''}"><button class="tile" style="box-shadow:none;border:0" data-t="${esc(id)}"><div class="pv" style="background:${col(t.paper)}"><svg viewBox="430 0 370 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${motifShapes({...t,accent:col(t.accent),accent2:col(t.accent2)},bm*97+3,7)}</svg>${t.himg&&safeImg(t.himg)?`<img class="pvh" src="${safeImg(t.himg)}" alt="">`:''}<span style="font-family:'${font(t.head)}',cursive;color:${col(t.ink)}">${MON[bm].slice(0,3)}</span></div><div class="nm">${esc(t.name)}</div></button>${mine?`<div class="tacts">${t.tag&&t.tag!=='any'?`<small class="tag">For ${esc(tagName(t.tag))}</small>`:''}<button class="btn" data-edit="${esc(id)}">Edit</button><button class="btn" data-share="${esc(id)}">Share</button><button class="btn" data-del="${esc(id)}">Delete</button></div>`:''}</div>`;
  const grp=gn=>Object.entries(TPL).filter(([,t])=>t.grp===gn).map(([id,t])=>tile(id,t)).join('');
+ const hp=S.headImg[m],ha=S.headImg.all;
  openSheet('Templates',`<div class="seg"><button data-sc="one" class="${scope==='one'?'on':''}">Apply to ${MON[m]}</button><button data-sc="all" class="${scope==='all'?'on':''}">Apply to every month</button></div>
+ <h3>Header picture</h3><p class="sub">Put your own photo at the top of ${scope==='all'?'every month':MON[m]}. It shows instead of the drawings.</p>
+ <div class="row"><button class="btn" data-a="hpick">${scope==='all'?'Choose a picture for every month':'Choose a picture for '+MON[m]}</button>${hp?`<button class="btn dan" data-a="hdel">Remove ${MON[m]}'s picture</button>`:''}${ha?'<button class="btn dan" data-a="hdelall">Remove the every-month picture</button>':''}</div>
+ <h3>${MON[bm]} themes</h3><div class="mchips">${MON.map((n,i)=>`<button class="chipo${i===bm?' on':''}" data-bm="${i}">${n.slice(0,3)}</button>`).join('')}</div>
+ <div class="tiles">${monthThemes(bm).map(id=>tile(id,TPL[id])).join('')}</div>
  <div class="row"><button class="btn" data-set="holidays">A holiday theme for each month</button><button class="btn" data-set="seasons">A seasonal theme for each month</button></div>
- <h3>Holidays</h3><div class="tiles">${grp('Holidays')}</div><h3>Seasons</h3><div class="tiles">${grp('Seasons')}</div><h3>Basics</h3><div class="tiles">${grp('Basics')}</div>
- <h3>My templates</h3>${S.custom.length?`<div class="tiles">${S.custom.map(c=>tile(c.id,c,true)).join('')}</div>`:'<p class="empty">Templates you create or import appear here.</p>'}
- <div class="row"><button class="btn pri" data-a="create">Create a template</button><button class="btn" data-a="savecur">Save ${MON[m]} as a template</button></div><div id="shareout"></div>
- <h3>Import a shared template</h3><textarea id="timp" rows="3" placeholder="Paste a template code here" aria-label="Template code"></textarea><div class="row"><button class="btn" data-a="import">Import</button></div>`,sh=>{
+ <h3>Seasons</h3><div class="tiles">${grp('Seasons')}</div><h3>Basics</h3><div class="tiles">${grp('Basics')}</div>
+ <h3>My themes</h3>${S.custom.length?`<div class="tiles">${S.custom.map(c=>tile(c.id,c,true)).join('')}</div>`:'<p class="empty">Themes you draw, save or import appear here.</p>'}
+ <div class="row"><button class="btn pri" data-a="create">Draw your own theme</button><button class="btn" data-a="savecur">Save ${MON[m]}'s look</button></div><div id="shareout"></div>
+ <h3>Import a shared theme</h3><textarea id="timp" rows="3" placeholder="Paste a theme code here" aria-label="Theme code"></textarea><div class="row"><button class="btn" data-a="import">Import</button></div>`,sh=>{
  sh.onclick=e=>{const b=e.target.closest('button');if(!b)return;const all=scope==='all';
-  if(b.dataset.sc){openTemplates(b.dataset.sc);return}
-  if(b.dataset.set){S.tplSet=b.dataset.set;S.monthTpl={};save();rebuildCurrent();toast(b.dataset.set==='holidays'?'Each month now has its holiday theme':'Each month now has its season');openTemplates(scope);return}
-  if(b.dataset.t){applyTpl(b.dataset.t,all);openTemplates(scope);return}
-  if(b.dataset.del){S.custom=S.custom.filter(c=>c.id!==b.dataset.del);for(const k in S.monthTpl)if(S.monthTpl[k]===b.dataset.del)delete S.monthTpl[k];if(S.tplSet===b.dataset.del)S.tplSet='holidays';save();rebuildCurrent();openTemplates(scope);return}
-  if(b.dataset.share){const t=S.custom.find(c=>c.id===b.dataset.share),{id,...rest}=t,code='PPT1.'+b64e(JSON.stringify(rest));
-   $('#shareout').innerHTML=`<p class="sub">Send this code to a friend. They paste it under Import a shared template.</p><textarea class="code" rows="4" readonly>${esc(code)}</textarea><div class="row"><button class="btn" data-copy>Copy code</button></div>`;$('#shareout textarea').select();
+  if(b.dataset.sc){openTemplates(b.dataset.sc,bm);return}
+  if(b.dataset.bm!=null){openTemplates(scope,+b.dataset.bm);return}
+  if(b.dataset.a==='hpick'){headTarget={m,all,scope};$('#f-head').click();return}
+  if(b.dataset.a==='hdel'){delete S.headImg[m];save();rebuildCurrent();openTemplates(scope,bm);return}
+  if(b.dataset.a==='hdelall'){delete S.headImg.all;save();rebuildCurrent();openTemplates(scope,bm);return}
+  if(b.dataset.set){S.tplSet=b.dataset.set;S.monthTpl={};save();rebuildCurrent();toast(b.dataset.set==='holidays'?'Each month now has its holiday theme':'Each month now has its season');openTemplates(scope,bm);return}
+  if(b.dataset.t){applyTpl(b.dataset.t,all);openTemplates(scope,bm);return}
+  if(b.dataset.edit){const t=S.custom.find(c=>c.id===b.dataset.edit);if(t)tplForm(t,scope,t.id);return}
+  if(b.dataset.del){S.custom=S.custom.filter(c=>c.id!==b.dataset.del);for(const k in S.monthTpl)if(S.monthTpl[k]===b.dataset.del)delete S.monthTpl[k];if(S.tplSet===b.dataset.del)S.tplSet='holidays';save();rebuildCurrent();openTemplates(scope,bm);return}
+  if(b.dataset.share){const t=S.custom.find(c=>c.id===b.dataset.share),{id,himg,...rest}=t,code='PPT1.'+b64e(JSON.stringify(rest));
+   $('#shareout').innerHTML=`<p class="sub">Send this code to a friend. They paste it under Import a shared theme.</p><textarea class="code" rows="4" readonly>${esc(code)}</textarea><div class="row"><button class="btn" data-copy>Copy code</button></div>`;$('#shareout textarea').select();
    $('[data-copy]',sh).onclick=ev=>{ev.stopPropagation();navigator.clipboard.writeText(code).then(()=>toast('Code copied'),()=>{$('#shareout textarea').select();toast('Select the code and copy it')})};return}
   if(b.dataset.a==='create')tplForm(null,scope);if(b.dataset.a==='savecur')tplForm(styleFor(m),scope);
-  if(b.dataset.a==='import'){try{const v=$('#timp').value.trim().replace(/^PPT1\./,'');const t=cleanTpl(JSON.parse(b64d(v)));if(!t)throw 0;t.id='c_'+uid();S.custom.push(t);save();openTemplates(scope);toast(`Imported ${t.name}`)}catch(_){toast("That code doesn't look right. Check it was copied in full.")}}}})}
-function tplForm(base,scope){const m=monthOf(curId())??new Date().getMonth(),b=base||{name:'',paper:'#fffdf7',ink:'#2b2a33',accent:'#5b4bd6',accent2:'#ffa94d',pattern:'lines',motif:'stars',head:'Caveat'};
- openSheet(base?`Save ${MON[m]} as a template`:'Create a template',`<label class="fld"><span>Name</span><input type="text" id="tf-n" value="${esc(base?MON[m]+' look':'')}" maxlength="40" placeholder="Cozy autumn"></label>
+  if(b.dataset.a==='import'){try{const v=$('#timp').value.trim().replace(/^PPT1\./,'');const t=cleanTpl(JSON.parse(b64d(v)));if(!t)throw 0;t.id='c_'+uid();S.custom.push(t);save();openTemplates(scope,bm);toast(`Imported ${t.name}`)}catch(_){toast("That code doesn't look right. Check it was copied in full.")}}}})}
+function tplForm(base,scope,editId){const m=monthOf(curId())??new Date().getMonth(),b=base||{name:'',paper:'#fffdf7',ink:'#2b2a33',accent:'#5b4bd6',accent2:'#ffa94d',pattern:'lines',motif:'none',head:'Caveat'};
+ let hs=(b.hstrokes||[]).map(s=>({...s,p:[...s.p]})),cur=null,clearArm=false;const et={t:'pen',c:col(b.accent)};
+ const ET=[['pen','Pen'],['pencil','Pencil'],['brush','Brush'],['marker','Highlighter'],['sharpie','Marker'],['calli','Calligraphy'],['eraser','Eraser']];
+ openSheet(editId?'Edit your theme':base?`Save ${MON[m]}'s look`:'Draw your own theme',`<p class="sub">Draw a header, pick colours and fonts, then save. It becomes a theme you can use on any month and share with friends.</p>
+ <label class="fld"><span>Name</span><input type="text" id="tf-n" value="${esc(editId?b.name:base?MON[m]+' look':'')}" maxlength="40" placeholder="Cozy autumn"></label>
+ <label class="fld"><span>Made for</span><select id="tf-tag">${TAGS.map(([k,l])=>`<option value="${k}"${k===(b.tag||'m'+m)?' selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="fld"><span>Draw your header</span><div class="hed" id="hed" style="background:${col(b.paper)}"><canvas id="hcv"></canvas><div class="hname" style="font-family:'${font(b.head)}',cursive;color:${col(b.ink)}">${MON[m]}</div></div>
+ <div class="opts htools" data-name="et" data-val="pen">${ET.map(([k,l])=>`<button type="button" class="ib${k==='pen'?' on':''}" data-v="${k}" title="${l}" aria-label="${l}">${IC[k]}</button>`).join('')}</div>
+ ${swOpts('ec',[...new Set([col(b.accent),col(b.accent2),col(b.ink),...INKS])].slice(0,12),col(b.accent))}
+ <div class="row" style="margin:8px 0 0"><label class="rng">Size<input type="range" id="hsz" min="1" max="40" value="5"></label><button type="button" class="btn sm" data-a="hundo">Undo</button><button type="button" class="btn sm dan" data-a="hclear">Clear</button></div>
+ <p class="sub" style="margin-top:6px">The faint month name shows where the title sits. Draw with your Apple Pencil or finger.</p></div>
  <div class="fld"><span>Page colour</span>${swOpts('pp',['#ffffff','#fffdf7','#fff5f7','#f5f9ff','#f6fbf3','#e6d3b3','#1f2336'],col(b.paper))}</div>
  <div class="fld"><span>Text colour</span>${swOpts('pi',['#222222','#2b2a33','#1c2f4a','#4a1d2b','#3a2717','#ecebff'],col(b.ink))}</div>
  <div class="fld"><span>Accent colours</span>${swOpts('pa',['#5b4bd6','#e03160','#2f9e44','#f08c00','#1688b0','#c92a2a','#b8860b'],col(b.accent))}<div style="height:6px"></div>${swOpts('pb',['#ffa94d','#ff9eb5','#91c8ff','#c9a227','#74b816','#9d8cff','#adb5bd'],col(b.accent2))}</div>
- <div class="fld"><span>Header art</span>${chOpts('mo',[['none','None'],...Object.keys(MOTIF).map(k=>[k,k[0].toUpperCase()+k.slice(1)])],b.motif)}</div>
+ <div class="fld"><span>Add ready-made drawings too (optional)</span>${chOpts('mo',[['none','None'],...Object.keys(MOTIF).map(k=>[k,k[0].toUpperCase()+k.slice(1)])],b.motif)}</div>
  <div class="fld"><span>Heading font</span>${fontSel('tf-h',font(b.head))}</div>
- <label class="check"><input type="checkbox" id="tf-i"${base?' checked':''}> Include the stickers and widgets on ${MON[m]}'s calendar page</label>
- <label class="check"><input type="checkbox" id="tf-s"> Include the drawing on ${MON[m]}'s calendar page</label>
+ ${editId?'':`<label class="check"><input type="checkbox" id="tf-i"${base?' checked':''}> Include the stickers and widgets on ${MON[m]}'s calendar page</label>
+ <label class="check"><input type="checkbox" id="tf-s"> Include the drawing on ${MON[m]}'s calendar page</label>`}
  <div class="row"><button class="btn pri" data-a="ok">Save and apply</button><button class="btn" data-a="back">Back</button></div>`,sh=>{
- sh.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='back'){openTemplates(scope);return}
-  const d=pdata('c'+m),raw={name:$('#tf-n').value.trim()||'My template',paper:ov('pp'),ink:ov('pi'),accent:ov('pa'),accent2:ov('pb'),motif:ov('mo'),head:ov('tf-h'),items:$('#tf-i').checked?d.i.filter(i=>i.k!=='photo'):undefined,strokes:$('#tf-s').checked?d.s:undefined};
-  const t=cleanTpl(raw);t.id='c_'+uid();S.custom.push(t);
-  if(scope==='all'){S.tplSet=t.id;S.monthTpl={}}else S.monthTpl[m]=t.id;save();rebuildCurrent();toast(`Saved ${t.name}. Share it from My templates.`);openTemplates(scope)}})}
+ const cv=$('#hcv',sh);
+ const draw=()=>{const x=ctxOf(cv,true);for(const s of hs)drawStroke(x,s);if(cur)drawStroke(x,cur)};
+ const fitC=()=>{const r=cv.getBoundingClientRect();cv.width=Math.max(1,Math.round(r.width*(devicePixelRatio||1)));cv.height=Math.max(1,Math.round(cv.width*190/800));cv._k=cv.width/800;draw()};fitC();
+ const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*8000)/10,Math.round((e.clientY-r.top)/r.height*1900)/10]};
+ let pend=false;const sched=()=>{if(!pend){pend=true;tick(()=>{pend=false;draw()})}};
+ const add=e=>{if(!cur)return;const l=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const ev of (l.length?l:[e])){const[x,y]=pt(ev),p=cur.p,n=p.length;if(n&&Math.hypot(x-p[n-3],y-p[n-2])<.8)continue;p.push(x,y,ev.pointerType==='pen'?Math.round((ev.pressure||.5)*100)/100:.5)}sched()};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur={t:et.t,c:et.c,w:+$('#hsz',sh).value,o:1,s:(Math.random()*2e9)|0,p:[]};add(e)});
+ cv.addEventListener('pointermove',add);
+ const end=e=>{if(!cur)return;add(e);if(cur.p.length)hs.push(cur);cur=null;draw()};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ pickCb=(n,v)=>{if(n==='et')et.t=v;if(n==='ec')et.c=v;if(n==='pp')$('#hed',sh).style.background=v;if(n==='pi')$('.hname',sh).style.color=v;if(n==='tf-h')$('.hname',sh).style.fontFamily=`'${font(v)}',cursive`};
+ sh.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+  if(k==='back'){openTemplates(scope);return}
+  if(k==='hundo'){hs.pop();draw();return}
+  if(k==='hclear'){if(!clearArm){clearArm=true;a.textContent='Tap again to clear';setTimeout(()=>{clearArm=false;a.textContent='Clear'},2500)}else{hs=[];clearArm=false;a.textContent='Clear';draw()}return}
+  if(k!=='ok')return;
+  const d=pdata('c'+m),ii=$('#tf-i',sh),ss=$('#tf-s',sh);
+  const raw={name:$('#tf-n',sh).value.trim()||'My theme',tag:$('#tf-tag',sh).value,paper:ov('pp'),ink:ov('pi'),accent:ov('pa'),accent2:ov('pb'),motif:ov('mo'),head:ov('tf-h'),hstrokes:hs,
+   items:editId?b.items:(ii&&ii.checked?d.i.filter(i=>i.k!=='photo'&&i.k!=='img'):undefined),strokes:editId?b.strokes:(ss&&ss.checked?d.s:undefined)};
+  const t=cleanTpl(raw);
+  if(editId){const old=S.custom.find(c=>c.id===editId);if(old){for(const kk of Object.keys(old))if(kk!=='id')delete old[kk];Object.assign(old,t)}save();rebuildCurrent();toast(`Saved ${t.name}`);openTemplates(scope);return}
+  t.id='c_'+uid();S.custom.push(t);
+  if(scope==='all'){S.tplSet=t.id;S.monthTpl={}}else S.monthTpl[m]=t.id;save();rebuildCurrent();toast(`Saved ${t.name}. Share it from My themes.`);openTemplates(scope)}})}
 
 /* book customization */
 function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear();
@@ -1027,6 +1206,7 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
  <div class="fld"><span>Ring colour</span>${swOpts('rc',['#c7c9d3','#d4af37','#e8b4b8','#b08d57','#222222','#7fb3d5'],col(L.ring))}</div>
  <h3>Desk & writing</h3>
  <div class="fld"><span>Desk colour</span>${swOpts('dk',DESKS,col(L.desk))}</div>
+ <div class="row"><button class="btn" data-a="dph">${L.deskPhoto?'Change desk photo':'Use a photo for the desk'}</button>${L.deskPhoto?'<button class="btn dan" data-a="dphx">Remove desk photo</button>':''}</div>
  <div class="two"><div class="fld"><span>Font for events and notes</span>${fontSel('bk-tf',font(L.font))}</div><div class="fld"><span>Month heading font</span>${fontSel('bk-hf',L.head,'From each month’s template')}</div></div>
  <div class="fld"><span>Page text colour</span><div class="row" style="margin:0"><button type="button" class="chipo${L.ink?'':' on'}" data-a="inkx">From template</button>${swOpts('pi',['#22223b','#1c2f4a','#4a1d2b','#1b4332','#5c2d91','#7a1f1f'],L.ink||'',true)}</div></div>
  <h3>Planner</h3>
@@ -1051,7 +1231,7 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
    if(d.thd!=null){S.themes.splice(+d.thd,1);save();openBook()}
    if(d.pd!=null){S.pens.splice(+d.pd,1);save();renderProps();openBook()}
    if(d.cd!=null){S.myColors.splice(+d.cd,1);save();renderProps();openBook()}
-   if(d.ths!=null){const t=S.themes[+d.ths],code='PPTH1.'+b64e(JSON.stringify({...t,cover:{...t.cover,photo:undefined}}));
+   if(d.ths!=null){const t=S.themes[+d.ths],code='PPTH1.'+b64e(JSON.stringify({...t,cover:{...t.cover,photo:undefined},look:{...t.look,deskPhoto:undefined},headImg:undefined,tpls:(t.tpls||[]).map(({himg,...r})=>r)}));
     $('#th-out').innerHTML=`<p class="sub">Send this code to a friend. They paste it under Import a shared theme. Cover photos are not included.</p><textarea class="code" rows="4" readonly>${esc(code)}</textarea><div class="row"><button class="btn" data-a="thcopy">Copy code</button></div>`;$('#th-out textarea').select();$('#th-out')._code=code}
    return}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -1059,21 +1239,23 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
   if(a==='thcopy'){const code=$('#th-out')._code;navigator.clipboard.writeText(code).then(()=>toast('Code copied'),()=>{$('#th-out textarea').select();toast('Select the code and copy it')})}
   if(a==='thimp'){try{const t=cleanTheme(JSON.parse(b64d($('#th-imp').value.trim().replace(/^PPTH1\./,''))));if(!t)throw 0;S.themes.push(t);save();openBook();toast(`Imported ${t.name}. Tap Use to switch to it.`)}catch(_){toast("That code doesn't look right. Check it was copied in full.")}}
   if(a==='inkx'){L.ink='';$$('.opts[data-name=pi] .sw',sh).forEach(x=>x.classList.remove('on'));b.classList.add('on');re()}
-  if(a==='cph')$('#f-cover').click();if(a==='cphx'){c.photo='';re();openBook()}
+  if(a==='dph')$('#f-desk').click();if(a==='dphx'){L.deskPhoto='';re();openBook()}if(a==='cph')$('#f-cover').click();if(a==='cphx'){c.photo='';re();openBook()}
   if(a==='exp')exportBackup();if(a==='imp')$('#f-import').click();
   if(a==='reset')$('#bk-out').innerHTML='<p class="sub">This erases every event, drawing, sticker and template in this planner on this device. It cannot be undone unless you have a backup file.</p><div class="row"><button class="btn dan" data-a="reset2">Erase everything</button></div>';
-  if(a==='reset2'){S=fresh();S.events=[];flush();applyLook();renderProps();updFinger();renderRings();cur=PAGES.indexOf('c'+new Date().getMonth());rebuildCurrent();closeSheet();toast('Fresh planner ready')}}})}
+  if(a==='reset2'){S=fresh();S.events=[];buildPages();flush();applyLook();renderProps();updFinger();renderRings();cur=PAGES.indexOf('c'+new Date().getMonth());rebuildCurrent();closeSheet();toast('Fresh planner ready')}}})}
 $('#f-cover').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const im=await loadImg(f,1000);S.cover.photo=im.src;save();if(curId()==='cover')rebuildCurrent();openBook();toast('Cover photo added')}catch(_){toast("That picture couldn't be opened")}};
+$('#f-desk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const im=await loadImg(f,1800);S.look.deskPhoto=im.src;save();applyLook();openBook();toast('Desk photo added')}catch(_){toast("That picture couldn't be opened")}};
+$('#f-head').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!headTarget)return;try{const h=await headFromBlob(f);if(headTarget.all)S.headImg.all=h;else S.headImg[headTarget.m]=h;save();rebuildCurrent();openTemplates(headTarget.scope);toast('Header picture added')}catch(_){toast("That picture couldn't be opened")}};
 async function exportBackup(){flush();const data=JSON.stringify({app:'paper-planner',v:1,saved:new Date().toISOString(),state:S}),name=`onyx-planner-backup-${today()}.json`;
  let dl=null;try{if(window.claude&&window.claude.use)dl=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),2500))])}catch(_){}
  if(dl){try{await dl.save({filename:name,data});toast('Backup saved');return}catch(_){}}
  try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Backup file created')}catch(_){toast("This browser blocked the download")}}
-$('#f-import').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),s=o.state||o;if(!s||!Array.isArray(s.events))throw 0;S=migrate(s);flush();applyLook();renderProps();updFinger();renderRings();cur=clamp(S.last>0?S.last:1,0,PAGES.length-1);rebuildCurrent();closeSheet();toast('Planner restored')}catch(_){toast("That file isn't a planner backup")}};r.readAsText(f)};
+$('#f-import').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),s=o.state||o;if(!s||!Array.isArray(s.events))throw 0;S=migrate(s);buildPages();flush();applyLook();renderProps();updFinger();renderRings();cur=clamp(S.last>0?S.last:1,0,PAGES.length-1);rebuildCurrent();closeSheet();toast('Planner restored')}catch(_){toast("That file isn't a planner backup")}};r.readAsText(f)};
 
 /* saved themes */
 const okTplId=v=>v==='holidays'||v==='seasons'||!!TPL[v]||/^c_[a-z0-9]{4,30}$/.test(v||'');
 function snapTheme(name){const ids=new Set([S.tplSet,...Object.values(S.monthTpl)]);
- return{name:name.slice(0,40),cover:{...S.cover},look:{...S.look},tplSet:S.tplSet,monthTpl:{...S.monthTpl},nums:S.set.nums,week:S.set.week,hol:S.set.hol,widgets:S.widgets.map(w=>({...w,list:w.list?w.list.map(r=>({...r})):undefined})),myColors:[...S.myColors],pens:S.pens.map(p=>({...p})),tpls:S.custom.filter(c=>ids.has(c.id)).map(c=>({...c}))}}
+ return{name:name.slice(0,40),cover:{...S.cover},look:{...S.look},tplSet:S.tplSet,monthTpl:{...S.monthTpl},nums:S.set.nums,week:S.set.week,hol:S.set.hol,widgets:S.widgets.map(w=>({...w,list:w.list?w.list.map(r=>({...r})):undefined})),headImg:{...(S.headImg||{})},myColors:[...S.myColors],pens:S.pens.map(p=>({...p})),tpls:S.custom.filter(c=>ids.has(c.id)).map(c=>({...c}))}}
 function cleanTheme(t){if(!t||typeof t!=='object'||!t.cover||!t.look)return null;const c=t.cover,l=t.look;
  const o={name:String(t.name||'Shared theme').slice(0,40),
   cover:{color:col(c.color,'#e07a5f'),pattern:['linen','plain','dots','stripes','plaid','floral'].includes(c.pattern)?c.pattern:'linen',title:String(c.title??'My Planner').slice(0,40),sub:String(c.sub??'').slice(0,40),font:font(c.font),ink:col(c.ink,'#fff8ea'),binding:['rings','band','stitched'].includes(c.binding)?c.binding:'rings'},
@@ -1087,7 +1269,7 @@ function cleanTheme(t){if(!t||typeof t!=='object'||!t.cover||!t.look)return null
  return o}
 function applyTheme(t){if(!t)return;Object.assign(S.cover,t.cover);S.look={...S.look,...t.look};
  for(const c of t.tpls||[])if(!S.custom.find(x=>x.id===c.id))S.custom.push({...c});
- S.tplSet=t.tplSet;S.monthTpl={...t.monthTpl};S.set.nums=t.nums;S.set.week=t.week;if(typeof t.hol==='boolean')S.set.hol=t.hol;for(const w of t.widgets||[])if(!S.widgets.some(x=>x.name===w.name&&x.bg===w.bg&&x.k===w.k))S.widgets.push({...w});S.myColors=[...(t.myColors||[])];S.pens=(t.pens||[]).map(p=>({...p}));
+ S.tplSet=t.tplSet;S.monthTpl={...t.monthTpl};S.set.nums=t.nums;S.set.week=t.week;if(typeof t.hol==='boolean')S.set.hol=t.hol;for(const w of t.widgets||[])if(!S.widgets.some(x=>x.name===w.name&&x.bg===w.bg&&x.k===w.k))S.widgets.push({...w});if(t.headImg)S.headImg={...t.headImg};S.myColors=[...(t.myColors||[])];S.pens=(t.pens||[]).map(p=>({...p}));
  save();applyLook();renderRings();renderProps();makeIcon();rebuildCurrent()}
 
 /* update check: compares this page's app-version with the copy on the server */
@@ -1098,11 +1280,11 @@ $('#upd-go').onclick=()=>{flush();$('#upd-go').textContent='Updating…';setTime
 $('#upd-x').onclick=()=>{$('#upd').hidden=true};
 addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setInterval(checkUpdate,30*60000);
 
-function applyLook(){document.body.style.setProperty('--desk',col(S.look.desk,'#3d405b'));$('meta[name=theme-color]').content=col(S.look.desk,'#3d405b')}
+function applyLook(){const dp=safeImg(S.look.deskPhoto);document.body.style.backgroundImage=dp?`url("${dp}")`:'';document.body.style.setProperty('--desk',col(S.look.desk,'#3d405b'));$('meta[name=theme-color]').content=col(S.look.desk,'#3d405b')}
 function makeIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle=col(S.cover.color);x.fillRect(0,0,180,180);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,26,180);x.strokeStyle='#e9e9ef';x.lineWidth=6;for(let i=0;i<5;i++){x.beginPath();x.ellipse(20,28+i*31,14,6,0,0,6.3);x.stroke()}x.fillStyle='#fff8ea';x.font='bold 84px Georgia,serif';x.textAlign='center';x.fillText('O',105,122);$('#ati').href=c.toDataURL('image/png')}catch(_){}}
 
 /* ---------- boot ---------- */
-async function boot(){await DB.open();let s=await DB.get('state');const first=!s||!s.v;S=first?seed():migrate(s);
+async function boot(){await DB.open();let s=await DB.get('state');const first=!s||!s.v;S=first?seed():migrate(s);buildPages();
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
  applyLook();buildBars();updFinger();renderRings();makeIcon();
  const t=new Date();cur=S.last>0&&!first?clamp(S.last,0,PAGES.length-1):(S.year===t.getFullYear()?PAGES.indexOf('c'+t.getMonth()):1);

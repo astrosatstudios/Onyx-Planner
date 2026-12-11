@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Onyx-Planner</title>
 <meta name="claude:search" content="Onyx-Planner is a paper-style monthly planner book with a customizable cover, ring binding and page-turn animation. Write and draw on each month with Apple Pencil or a finger using pen, pencil, brush, highlighter, marker and calligraphy tools plus erasers, and pinch to zoom. Add recurring events and tasks, sticky notes, to-do lists, photos, emoji and stickers, and apply seasonal or holiday month templates or design and share your own. Save favourite pens, colours and whole themes, and share themes with friends. Similar to a digital planner or bullet journal app.">
-<meta name="app-version" content="2026.12.11-10">
+<meta name="app-version" content="2026.12.11-11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -188,6 +188,24 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 #toast.show{opacity:1}
 #upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);background:var(--ui);color:var(--uk);border-radius:16px;padding:6px 6px 6px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 34px rgba(0,0,0,.4);z-index:55;font-weight:800;width:max-content;max-width:calc(100% - 24px)}
 #upd[hidden]{display:none}
+.vart{position:absolute;left:0;top:0;pointer-events:none}
+.vbox{position:absolute;left:80px;right:40px;top:380px;text-align:center}
+.vname{font-family:var(--hf);line-height:1;color:var(--pi);white-space:nowrap}
+.vyear{font:700 30px Nunito;color:var(--pa);margin-top:12px}
+.vq{margin:44px auto 0;max-width:540px;font:30px/1.3 var(--tf);color:var(--pi);font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere}
+.vphoto{position:absolute;left:150px;right:110px;top:90px;height:260px;pointer-events:none}
+.vphoto img{width:100%;height:100%;object-fit:cover;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.vphoto.clear img{object-fit:contain;box-shadow:none;border-radius:0}
+.note2{background:var(--ui2);border-radius:12px;padding:12px 14px;margin:8px 0 4px;color:var(--uk);display:grid;gap:8px;justify-items:start}
+#tour{position:fixed;inset:0;z-index:150}
+.tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,8,22,.62);transition:all .25s ease;pointer-events:none}
+.tbub{position:fixed;background:var(--ui);color:var(--uk);border-radius:18px;padding:18px 18px 10px;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:top .25s,left .25s}
+.tbub b{font:800 19px Nunito;display:block}
+.tbub p{margin:6px 0 14px;color:var(--mut);font-size:16px;line-height:1.4}
+.tnav{display:flex;align-items:center;gap:8px}
+.tcount{flex:1;color:var(--mut);font-weight:700;font-size:14px}
+.tskip{border:0;background:transparent;color:var(--mut);font:700 14px Nunito;margin-top:6px;min-height:40px;padding:0}
+.pv-doodle{background-image:radial-gradient(circle at 30% 40%,var(--rl) 0 8px,transparent 9px),radial-gradient(circle at 70% 65%,var(--rl) 0 5px,transparent 6px)}
 .pinb{position:absolute;left:calc(50% - 28px);top:-34px;width:56px;height:56px;border:0;background:transparent;padding:0;display:grid;place-items:center;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));cursor:pointer;z-index:3}
 .pinb svg{width:48px;height:48px}
 .it.pinned.sel{outline-style:solid;outline-color:rgba(224,49,49,.55)}
@@ -628,12 +646,12 @@ function flush(){clearTimeout(saveT);if(S)DB.set('state',S)}
 addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
 
 function fresh(){const t=new Date();return{v:1,year:t.getFullYear(),
- cover:{color:'#e07a5f',pattern:'linen',title:'MidnightOnyx',sub:String(t.getFullYear()),font:'Playfair Display',ink:'#fff8ea',photo:'',binding:'rings'},
+ cover:{color:'#e07a5f',pattern:'linen',title:'',sub:'',font:'Playfair Display',ink:'#fff8ea',photo:'',binding:'rings'},
  look:{ui:'classic',desk:'#3d405b',font:'Patrick Hand',head:'',ink:'',ring:'#c7c9d3'},
  tplSet:'holidays',monthTpl:{},custom:[],widgets:[],events:[],pages:{},
  set:{finger:true,fingerChosen:false,hol:true,nums:'guide',week:0},
- tool:{t:'pen',c:'#22223b',o:1,sz:{pen:3,pencil:4,brush:7,marker:9,sharpie:5,calli:5,eraser:12,serase:12}},recent:[],last:-1,extra:{},headImg:{},myStickers:[],myColors:[],pens:[],themes:[],prefs:{}}}
-function migrate(s){const f=fresh(),A=v=>Array.isArray(v)?v:[];if(s.cover&&(s.cover.title==='My Planner'||s.cover.title==null))s.cover={...s.cover,title:'MidnightOnyx'};return{...f,...s,extra:s.extra&&typeof s.extra==='object'?s.extra:{},headImg:s.headImg&&typeof s.headImg==='object'?s.headImg:{},myStickers:A(s.myStickers),myColors:A(s.myColors),pens:A(s.pens),themes:A(s.themes),prefs:s.prefs&&typeof s.prefs==='object'?s.prefs:{},cover:{...f.cover,...s.cover},look:{...f.look,...s.look},set:{...f.set,...s.set},tool:{...f.tool,...s.tool,sz:{...f.tool.sz,...(s.tool||{}).sz}},events:Array.isArray(s.events)?s.events:[],pages:s.pages&&typeof s.pages==='object'?s.pages:{},custom:Array.isArray(s.custom)?s.custom:[],widgets:Array.isArray(s.widgets)?s.widgets:[],monthTpl:s.monthTpl||{}}}
+ tool:{t:'pen',c:'#22223b',o:1,sz:{pen:3,pencil:4,brush:7,marker:9,sharpie:5,calli:5,eraser:12,serase:12}},recent:[],last:-1,doodleAll:false,quotes:{},extra:{},headImg:{},myStickers:[],myColors:[],pens:[],themes:[],prefs:{}}}
+function migrate(s){const f=fresh(),A=v=>Array.isArray(v)?v:[];if(s.cover){const c2={...s.cover};if(['MidnightOnyx','My Planner'].includes(c2.title)||c2.title==null)c2.title='';if(/^\d{4}$/.test(c2.sub||''))c2.sub='';s.cover=c2}return{...f,...s,quotes:s.quotes&&typeof s.quotes==='object'?s.quotes:{},extra:s.extra&&typeof s.extra==='object'?s.extra:{},headImg:s.headImg&&typeof s.headImg==='object'?s.headImg:{},myStickers:A(s.myStickers),myColors:A(s.myColors),pens:A(s.pens),themes:A(s.themes),prefs:s.prefs&&typeof s.prefs==='object'?s.prefs:{},cover:{...f.cover,...s.cover},look:{...f.look,...s.look},set:{...f.set,...s.set},tool:{...f.tool,...s.tool,sz:{...f.tool.sz,...(s.tool||{}).sz}},events:Array.isArray(s.events)?s.events:[],pages:s.pages&&typeof s.pages==='object'?s.pages:{},custom:Array.isArray(s.custom)?s.custom:[],widgets:Array.isArray(s.widgets)?s.widgets:[],monthTpl:s.monthTpl||{}}}
 function seed(){const s=fresh(),t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate(),T=today();
  const plus=k=>fromDn(dn(T)+k);
  s.events=[
@@ -656,16 +674,16 @@ function seed(){const s=fresh(),t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=
 /* ---------- state & DOM refs ---------- */
 let S=null,cur=1,curEl=null,selId=null,z=1,tx=0,ty=0,fit=1,W=0,H=0,flipping=false;
 let PAGES=[],XM={};
-function buildPages(){PAGES=['cover'];XM={};for(let m=0;m<12;m++){PAGES.push('c'+m,'n'+m);(S.extra[S.year+'-'+m]||[]).forEach((p,i)=>{XM['x'+p.id]={m,i};PAGES.push('x'+p.id)})}PAGES.push('back')}
+function buildPages(){PAGES=['cover'];XM={};for(let m=0;m<12;m++){PAGES.push('v'+m,'c'+m,'n'+m);if(S.doodleAll)PAGES.push('d'+m);(S.extra[S.year+'-'+m]||[]).forEach((p,i)=>{XM['x'+p.id]={m,i};PAGES.push('x'+p.id)})}PAGES.push('back')}
 const xinfo=id=>{const r=XM[id];return r?(S.extra[S.year+'-'+r.m]||[])[r.i]||null:null};
 const stage=$('#stage'),book=$('#book'),sh=$('#sheet'),scrim=$('#scrim');
 const curId=()=>PAGES[cur];
-const monthOf=id=>/^[cn]\d+$/.test(id)?+id.slice(1):XM[id]?XM[id].m:null;
+const monthOf=id=>/^[cnvd]\d+$/.test(id)?+id.slice(1):XM[id]?XM[id].m:null;
 const pkey=id=>S.year+'-'+id;
 const pdata=id=>{const k=pkey(id);if(!S.pages[k])S.pages[k]={s:[],i:[]};return S.pages[k]};
 function tplFor(m){const id=S.monthTpl[m]||(S.tplSet==='holidays'?HOL[m]:S.tplSet==='seasons'?SEA(m):S.tplSet);return TPL[id]||S.custom.find(c=>c.id===id)||TPL[HOL[m]]}
 const tplId=m=>S.monthTpl[m]||(S.tplSet==='holidays'?HOL[m]:S.tplSet==='seasons'?SEA(m):S.tplSet);
-function styleFor(m){const t=tplFor(m);return{...t,ink:S.look.ink||t.ink,head:S.look.head||t.head}}
+function styleFor(m){const u=UIT[S.look.ui],t=(S.look.uiPages!==false&&u&&u.tpl&&TPL[u.tpl])||tplFor(m);return{...t,ink:S.look.ink||t.ink,head:S.look.head||t.head}}
 const styleVars=st=>`--pp:${col(st.paper,'#fff')};--pi:${col(st.ink)};--pa:${col(st.accent)};--pb:${col(st.accent2)};--rl:${rgba(st.ink,.24)};--rl2:${rgba(st.ink,.05)};--rl3:${rgba(st.ink,.13)};--pg:${rgba(st.ink,.38)};--pa14:${rgba(st.accent,.14)};--hf:'${font(st.head)}',cursive;--tf:'${font(S.look.font)}',cursive`;
 
 /* ---------- page building ---------- */
@@ -680,19 +698,26 @@ function calHTML(m,st){
  const wds=Array.from({length:7},(_,i)=>WDN[(i+S.set.week)%7].slice(0,3));
  return `${headArt(st,m)}<div class="mname" style="font-size:${fs}px">${name}</div><div class="myear" style="top:${52+fs}px">${y}</div><div class="wd">${wds.map(w=>`<div>${w}</div>`).join('')}</div><div class="grid" style="grid-template-rows:repeat(${rows},minmax(0,1fr))">${cells}</div>`}
 const notesHTML=(m,st)=>`${headArt(st,m,true)}<div class="mname" style="font-size:66px">Notes</div><div class="myear" style="top:120px">${MON[m]} ${S.year}</div><div class="lines pat-lines"></div>`;
-function coverHTML(back){const c=S.cover,ph=safeImg(c.photo);
- return `<div class="cov" style="--cc:${col(c.color)}"><div class="cpat cp-${esc(c.pattern)}"></div>${back?`<div class="cback">${esc(c.title)} · ${S.year}</div>`:`${ph?`<div class="cphoto"><img src="${ph}" alt=""></div>`:''}<div class="cplate${ph?' up':''}" style="font-family:'${font(c.font)}',serif;color:${col(c.ink,'#fff')}"><div class="ct">${esc(c.title)}</div><div class="cs">${esc(c.sub)}</div></div><div class="copen">Swipe or tap to open</div>${c.binding==='band'?'<div class="cband"></div>':''}`}</div>`}
-function paperHTML(id){const m=monthOf(id),st=styleFor(m);return id[0]==='c'?calHTML(m,st):id[0]==='n'?notesHTML(m,st):extraHTML(id,m,st)}
-const PAPERS=[['lines','Lined'],['dots','Dot grid'],['grid','Graph'],['plain','Blank'],['week','Weekly'],['day','Daily'],['habit','Habit tracker'],['mood','Mood tracker'],['year','Year at a glance']];
+const coverTitle=()=>(S.cover.title||'').trim()||'Onyx Planner';
+function coverHTML(back){const c=S.cover,ph=safeImg(c.photo),sub=(c.sub||'').trim();
+ return `<div class="cov" style="--cc:${col(c.color)}"><div class="cpat cp-${esc(c.pattern)}"></div>${back?`<div class="cback">${esc(coverTitle())}</div>`:`${ph?`<div class="cphoto"><img src="${ph}" alt=""></div>`:''}<div class="cplate${ph?' up':''}" style="font-family:'${font(c.font)}',serif;color:${col(c.ink,'#fff')}"><div class="ct">${esc(coverTitle())}</div>${sub?`<div class="cs">${esc(sub)}</div>`:''}</div><div class="copen">Swipe or tap to open</div>${c.binding==='band'?'<div class="cband"></div>':''}`}</div>`}
+function paperHTML(id){const m=monthOf(id),st=styleFor(m);return id[0]==='c'?calHTML(m,st):id[0]==='n'?notesHTML(m,st):id[0]==='v'?monthCoverHTML(m,st):id[0]==='d'?doodleHTML(m,st):extraHTML(id,m,st)}
+function coverArt(st,m){const M=MOTIF[st.motif];if(!M)return '';const r=rng(m*131+7);const pos=[[120,150],[680,140],[400,96],[110,700],[690,690],[110,880],[690,900],[400,985],[250,250],[560,260],[270,800],[540,810]];let g='';
+ pos.forEach(([x,y],i)=>{const k=M.s[i%M.s.length],sc=1.3+r()*1.1,rot=M.rot?Math.round(r()*60-30):0,a=i%2?st.accent2:st.accent,b=i%2?st.accent:st.accent2;g+=`<g transform="translate(${x} ${k==='ornament'?y+40:y}) rotate(${rot}) scale(${sc.toFixed(2)})" opacity="${(.55+r()*.4).toFixed(2)}">${SH[k](col(a),col(b))}</g>`});
+ return `<svg class="vart" width="800" height="1060" viewBox="0 0 800 1060" aria-hidden="true">${g}</svg>`}
+function monthCoverHTML(m,st){const h=headFor(m),q=(S.set.quotes&&S.quotes&&S.quotes[m]||'').trim(),fs=Math.min(120,Math.floor(1050/MON[m].length));
+ return `${h&&safeImg(h.src)?`<div class="vphoto${h.clear?' clear':''}"><img src="${safeImg(h.src)}" alt=""></div>`:coverArt(st,m)}${st.himg&&safeImg(st.himg)?`<img class="hdraw" src="${safeImg(st.himg)}" alt="">`:''}<div class="vbox"><div class="vname" style="font-size:${fs}px">${MON[m]}</div><div class="vyear">${S.year}</div>${q?`<div class="vq">“${esc(q)}”</div>`:''}</div>`}
+const doodleHTML=(m,st)=>`${headArt(st,m,true)}<div class="mname" style="font-size:58px">Doodle</div><div class="myear" style="top:112px">${MON[m]} ${S.year}</div>`;
+const PAPERS=[['lines','Lined'],['dots','Dot grid'],['grid','Graph'],['plain','Blank'],['week','Weekly'],['day','Daily'],['habit','Habit tracker'],['mood','Mood tracker'],['year','Year at a glance'],['doodle','Doodle']];
 const fmtShort=s=>{const p=pd(s);return `${MON[p.m].slice(0,3)} ${p.d}`};
 const weekStart=s=>fromDn(dn(s)-((dow(s)-S.set.week+7)%7));
-function xtitle(id){const x=xinfo(id),r=XM[id];if(!x)return 'Page';const d=x.d||today();if(x.p==='week')return 'Week of '+fmtShort(weekStart(d));if(x.p==='day')return `${WDN[dow(d)].slice(0,3)}, ${fmtShort(d)}`;if(x.p==='habit')return 'Habit tracker';if(x.p==='mood')return 'Mood tracker';if(x.p==='year')return `${S.year} at a glance`;return x.t||`Page ${r.i+2}`}
+function xtitle(id){const x=xinfo(id),r=XM[id];if(!x)return 'Page';const d=x.d||today();if(x.p==='week')return 'Week of '+fmtShort(weekStart(d));if(x.p==='day')return `${WDN[dow(d)].slice(0,3)}, ${fmtShort(d)}`;if(x.p==='habit')return 'Habit tracker';if(x.p==='mood')return 'Mood tracker';if(x.p==='year')return `${S.year} at a glance`;if(x.p==='doodle')return 'Doodle';return x.t||`Page ${r.i+2}`}
 const xlabel=id=>{const x=xinfo(id);return x&&['week','day','year'].includes(x.p)?xtitle(id):`${MON[monthOf(id)].slice(0,3)} · ${xtitle(id)}`};
 const headFor=m=>(S.headImg&&(S.headImg[m]||S.headImg.all))||null;
 function headArt(st,m,small){const h=headFor(m);if(h&&safeImg(h.src))return `<div class="himg${h.clear?' clear':''}${small?' small':''}"><img src="${safeImg(h.src)}" alt=""></div>`;
  return motifSVG(st,m,small)+(st.himg&&safeImg(st.himg)?`<img class="hdraw${small?' small':''}" src="${safeImg(st.himg)}" alt="">`:'')}
 const chipH=(e,s)=>`<div class="chip${isDone(e,s)?' done':''}" style="--c:${col(e.color)};--cb:${rgba(e.color,.17)}">${e.time?`<i>${fmtT(e.time)}</i> `:''}${esc(e.title)}</div>`;
-function extraHTML(id,m,st){const x=xinfo(id)||{p:'lines'};if(x.p==='week')return weekHTML(x,m,st);if(x.p==='day')return dayHTML(x,m,st);if(x.p==='habit')return habitHTML(x,m,st);if(x.p==='mood')return moodHTML(x,m,st);if(x.p==='year')return yearHTML(x,m,st);
+function extraHTML(id,m,st){const x=xinfo(id)||{p:'lines'};if(x.p==='week')return weekHTML(x,m,st);if(x.p==='day')return dayHTML(x,m,st);if(x.p==='habit')return habitHTML(x,m,st);if(x.p==='mood')return moodHTML(x,m,st);if(x.p==='year')return yearHTML(x,m,st);if(x.p==='doodle')return doodleHTML(m,st);
  return `${headArt(st,m,true)}<div class="mname" style="font-size:58px">${esc(xtitle(id))}</div><div class="myear" style="top:112px">${MON[m]} ${S.year}</div><div class="lines xp${x.p==='plain'?'':' pat-'+(PATTERNS.includes(x.p)?x.p:'lines')}"></div>`}
 function weekHTML(x,m,st){const s0=weekStart(x.d||ds(S.year,m,1)),t=today();let rows='';
  for(let i=0;i<7;i++){const s=fromDn(dn(s0)+i),p=pd(s),h=S.set.hol?holidays(p.y)[s]:'',oc=occursOn(s);
@@ -729,17 +754,24 @@ function openPage(){const id=curId(),m=monthOf(id),x=id[0]==='x'?xinfo(id):null;
  <div class="row"><button class="btn" data-a="pic">Save this page as a picture</button></div>
  <h3 style="margin-top:6px">Add a page after this one</h3>
  <div class="tiles">${PAPERS.map(([k,l])=>`<button class="tile" data-addp="${k}"><div class="pv pv-${k} pat-${k}" style="--rl:${rgba(st.ink,.26)};background-color:${col(st.paper)}"></div><div class="nm">${l}</div></button>`).join('')}</div>
+ <div id="pg-dd"></div>
  <label class="fld"><span>Date for weekly and daily pages</span><input type="date" id="pg-d" value="${def}"></label>
- ${x?`<h3>This page</h3>${x.p==='habit'?habitsFld(x):x.p==='mood'||x.p==='year'?'':x.p==='week'||x.p==='day'?`<label class="fld"><span>${x.p==='week'?'Any day in the week':'Date'}</span><input type="date" id="pg-cd" value="${x.d||def}"></label>`:`<label class="fld"><span>Page title</span><input type="text" id="pg-t" value="${esc(x.t||'')}" maxlength="30" placeholder="${esc(xtitle(id))}"></label><div class="fld"><span>Paper</span>${chOpts('pgp',PAPERS.slice(0,4),x.p)}</div>`}
- <div class="row"><button class="btn dan" data-a="pdel">Delete this page…</button></div><div id="pg-out"></div>`:'<p class="sub">The calendar and notes pages always stay. Pages you add can be renamed or deleted.</p>'}`,sh=>{
+ ${x?`<h3>This page</h3>${x.p==='habit'?habitsFld(x):x.p==='mood'||x.p==='year'||x.p==='doodle'?'':x.p==='week'||x.p==='day'?`<label class="fld"><span>${x.p==='week'?'Any day in the week':'Date'}</span><input type="date" id="pg-cd" value="${x.d||def}"></label>`:`<label class="fld"><span>Page title</span><input type="text" id="pg-t" value="${esc(x.t||'')}" maxlength="30" placeholder="${esc(xtitle(id))}"></label><div class="fld"><span>Paper</span>${chOpts('pgp',PAPERS.slice(0,4),x.p)}</div>`}
+ <div class="row"><button class="btn dan" data-a="pdel">Delete this page…</button></div><div id="pg-out"></div>`:id[0]==='v'?`<h3>This month's cover</h3><label class="check"><input type="checkbox" id="pg-qon"${S.set.quotes?' checked':''}> Show my quotes on month covers</label><label class="fld"><span>Quote for ${MON[m]}: type or paste a favourite line</span><textarea id="pg-q" rows="3" maxlength="300">${esc((S.quotes||{})[m]||'')}</textarea></label>`:id[0]==='d'?`<h3>This page</h3><p class="sub">A doodle page is added to every month, every year.</p><div class="row"><button class="btn dan" data-a="ddoff">Stop adding doodle pages every month</button></div>`:'<p class="sub">The cover, calendar and notes pages always stay. Pages you add can be renamed or deleted.</p>'}`,sh=>{
  pickCb=(n,v)=>{if(n==='pgp'&&x){x.p=v;save();refreshPaper()}};
- sh.oninput=e=>{if(e.target.id==='pg-h'&&x){x.h=e.target.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,7);save();refreshPaper();return}if(e.target.id==='pg-t'&&x){x.t=e.target.value.trim();save();refreshPaper();updLabel()}};
- sh.onchange=e=>{if(e.target.id==='pg-cd'&&x&&e.target.value){x.d=e.target.value;save();refreshPaper();updLabel()}};
- sh.onclick=e=>{const ad=e.target.closest('[data-addp]'),b=e.target.closest('[data-a]');
+ sh.oninput=e=>{if(e.target.id==='pg-q'){S.quotes=S.quotes||{};S.quotes[m]=e.target.value;save();refreshPaper();return}if(e.target.id==='pg-h'&&x){x.h=e.target.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,7);save();refreshPaper();return}if(e.target.id==='pg-t'&&x){x.t=e.target.value.trim();save();refreshPaper();updLabel()}};
+ sh.onchange=e=>{if(e.target.id==='pg-qon'){S.set.quotes=e.target.checked;save();refreshPaper();return}if(e.target.id==='pg-cd'&&x&&e.target.value){x.d=e.target.value;save();refreshPaper();updLabel()}};
+ sh.onclick=e=>{const ad=e.target.closest('[data-addp]'),b=e.target.closest('[data-a]'),dd=e.target.closest('[data-dd]');
+  if(ad&&ad.dataset.addp==='doodle'){$('#pg-dd').innerHTML=`<div class="note2"><b>Add a doodle page to…</b><div class="row" style="margin:0"><button class="btn" data-dd="one">Only ${MON[m]}</button><button class="btn" data-dd="year">Every month in ${S.year}</button><button class="btn" data-dd="always">Every month, every year</button></div></div>`;$('#pg-dd').scrollIntoView({block:'nearest'});return}
+  if(dd){const v=dd.dataset.dd;closeSheet();
+   if(v==='always'){if(S.doodleAll){toast('Doodle pages are already in every month');goTo(PAGES.indexOf('d'+m));return}S.doodleAll=true;buildPages();save();goTo(PAGES.indexOf('d'+m),1);toast('A doodle page is now in every month');return}
+   if(v==='year'){let first=null;for(let mm=0;mm<12;mm++){const key=S.year+'-'+mm,list=S.extra[key]||(S.extra[key]=[]),np={id:uid(),p:'doodle',t:''};if(mm===m&&x){list.splice(XM[id].i+1,0,np)}else list.unshift(np);if(mm===m)first=np}buildPages();save();goTo(PAGES.indexOf('x'+first.id),1);toast('Doodle pages added to every month in '+S.year);return}
+   const key=S.year+'-'+m,list=S.extra[key]||(S.extra[key]=[]),np={id:uid(),p:'doodle',t:''};list.splice(x?XM[id].i+1:0,0,np);buildPages();save();goTo(PAGES.indexOf('x'+np.id),1);toast('Doodle page added');return}
   if(ad){const k=ad.dataset.addp,key=S.year+'-'+m,list=S.extra[key]||(S.extra[key]=[]),np={id:uid(),p:k,t:''};if(k==='week'||k==='day')np.d=$('#pg-d').value||def;
    list.splice(x?XM[id].i+1:0,0,np);buildPages();save();closeSheet();goTo(PAGES.indexOf('x'+np.id),1);toast('Page added');return}
   if(!b)return;
   if(b.dataset.a==='pic'){savePagePicture();return}
+  if(b.dataset.a==='ddoff'){S.doodleAll=false;buildPages();cur=Math.max(0,PAGES.indexOf('n'+m));save();rebuildCurrent();closeSheet();toast('Doodle pages turned off. Your doodles are kept if you turn them back on.');return}
   if(b.dataset.a==='pdel'){$('#pg-out').innerHTML='<p class="sub">Delete this page and everything written or stuck on it? This can\'t be undone.</p><div class="row"><button class="btn dan" data-a="pdel2">Yes, delete it</button></div>';return}
   if(b.dataset.a==='pdel2'){const r=XM[id];S.extra[S.year+'-'+r.m].splice(r.i,1);delete S.pages[pkey(id)];buildPages();cur=Math.max(0,cur-1);save();rebuildCurrent();closeSheet();toast('Page deleted')}}})}
 function buildPage(id){const el=document.createElement('div');el.className='page';el.dataset.id=id;
@@ -839,7 +871,7 @@ function zoomBy(f){const s=stage.getBoundingClientRect();zoomAt(z*f,s.left+s.wid
 new ResizeObserver(()=>layout()).observe(stage);
 
 /* ---------- page turning ---------- */
-function updLabel(){const id=curId(),m=monthOf(id);$('#plabel').textContent=id==='cover'?'Cover':id==='back'?'Back cover':id[0]==='c'?`${MON[m]} ${S.year}`:id[0]==='n'?`${MON[m]} notes`:xlabel(id);
+function updLabel(){const id=curId(),m=monthOf(id);$('#plabel').textContent=id==='cover'?'Cover':id==='back'?'Back cover':id[0]==='c'?`${MON[m]} ${S.year}`:id[0]==='n'?`${MON[m]} notes`:id[0]==='v'?`${MON[m]} cover`:id[0]==='d'?`${MON[m].slice(0,3)} · Doodle`:xlabel(id);
  $('#b-prev').disabled=cur===0;$('#b-next').disabled=id==='back';updUR()}
 /* page turning: the page peels back under the finger, showing its back and a soft shadow */
 const PW=800,PH=1060,RECT=[[0,0],[PW,0],[PW,PH],[0,PH]];
@@ -850,7 +882,7 @@ function clipConvex(pl,cv){let cx=0,cy=0;cv.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=
 const polyCss=pl=>pl.length>2?`polygon(${pl.map(p=>`${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')})`:'polygon(0 0,0 0,0 0)';
 const stripAt=(el,M,ang)=>{el.style.transform=`translate(${M[0].toFixed(1)}px,${M[1].toFixed(1)}px) rotate(${ang.toFixed(4)}rad) translate(0,-1500px)`};
 let curl=null;
-function nextTarget(d){if(d>0&&cur>0&&PAGES[cur+1]==='back')return{idx:PAGES.indexOf('c0'),dy:1};const i=cur+d;return i<0||i>=PAGES.length?null:{idx:i,dy:0}}
+function nextTarget(d){if(d>0&&cur>0&&PAGES[cur+1]==='back')return{idx:PAGES.indexOf('v0'),dy:1};const i=cur+d;return i<0||i>=PAGES.length?null:{idx:i,dy:0}}
 const backColor=T=>$('.cov',T)?'#efe9df':(T.style.getPropertyValue('--pp')||'#fffdf8');
 function curlStart(dir,sy,tg){tg=tg||nextTarget(dir);if(!tg||flipping||tg.idx===cur&&!tg.dy)return false;
  const oldSub=S.cover.sub;if(tg.dy){S.year+=tg.dy;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(S.year);buildPages()}
@@ -1062,8 +1094,9 @@ function askConfirm(title,msg,ok,onOk){openSheet(title,`<p class="sub" style="fo
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3600)}
 
 /* simple how-to guide */
-function openHelp(){const st=(ic,t,p)=>`<div class="step"><span class="si">${ic}</span><div><b>${t}</b><p>${p}</p></div></div>`;
- openSheet('How to use Onyx-Planner',`<p class="sub">Everything saves by itself. Tap the ? button at the top any time to see this again.</p>
+function openHelp(){setTimeout(()=>{const b=$('[data-tour]',sh);if(b)b.onclick=startTour},0);const st=(ic,t,p)=>`<div class="step"><span class="si">${ic}</span><div><b>${t}</b><p>${p}</p></div></div>`;
+ openSheet('How to use Onyx-Planner',`<button class="btn pri wide" style="margin:0 0 6px" data-tour>Take the quick tour</button>
+ <p class="sub">Everything saves by itself. Tap the ? button at the top any time to see this again.</p>
  ${st(IC.next,'Turn the page','Swipe across the page like a real book, or tap the arrows at the bottom.')}
  ${st(IC.pen,'Write and draw','Tap a pen at the top, then write with your Apple Pencil. Pick colours and size in the bar below the pens.')}
  ${st(IC.eraser,'Erase','The first eraser rubs out like a pencil eraser. The one next to it removes a whole line in one touch.')}
@@ -1075,6 +1108,7 @@ function openHelp(){const st=(ic,t,p)=>`<div class="step"><span class="si">${ic}
  ${st(IC.grid,'Add pages','Tap the page name at the bottom (like "December notes") to add lined, dotted, graph, blank, weekly or daily pages.')}
  ${st(IC.tpl,'Change the month style','Tap the paint palette. Every month has 10 themes. You can also draw your own theme or put your photo at the top of a month.')}
  ${st(IC.book,'Make it yours','Tap the book button to change the cover, colours, fonts, desk photo and more.')}
+ ${st(IC.book,'Month covers','Each month opens with its own cover. Draw on it, add stickers, and add a favourite quote by tapping the page name.')}
  ${st(IC.search,'Search','Tap the magnifying glass and type a word like "dentist" to find every day it appears, plus any notes that mention it.')}
  ${st(IC.lasso,'Lasso','Pick the dotted loop tool and circle part of your drawing. Drag the box to move it, drag the corner dot to resize it, or tap Delete.')}
  ${st(IC.photo,'Save a page as a picture','Tap the page name at the bottom, then Save this page as a picture. Share it or save it to Photos.')}
@@ -1214,7 +1248,7 @@ function photoEditor(it){openSheet('Photo',`<div class="fld"><span>Frame</span>$
 /* contents */
 function openContents(){const mini=m=>{const st=styleFor(m);return `<div class="pv" style="background:${col(st.paper)}"><svg viewBox="430 0 370 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${motifShapes(st,m*97+3,7)}</svg><span style="font-family:'${font(st.head)}',cursive;color:${col(st.ink)}">${MON[m].slice(0,3)}</span></div>`};
  openSheet('Months',`<div class="row" style="justify-content:space-between"><button class="btn" data-y="-1" aria-label="Previous year">${'‹'} ${S.year-1}</button><b style="font-size:22px">${S.year}</b><button class="btn" data-y="1" aria-label="Next year">${S.year+1} ${'›'}</button></div>
- <div class="mgrid">${MON.map((n,m)=>`<div class="tile"><button class="tile" style="box-shadow:none;border:0" data-go="c${m}">${mini(m)}<div class="nm">${n}</div></button><div class="tacts"><button class="btn" data-go="n${m}">Notes</button>${(S.extra[S.year+'-'+m]||[]).map(p=>`<button class="btn" data-go="x${p.id}">${esc(xtitle('x'+p.id))}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="mgrid">${MON.map((n,m)=>`<div class="tile"><button class="tile" style="box-shadow:none;border:0" data-go="c${m}">${mini(m)}<div class="nm">${n}</div></button><div class="tacts"><button class="btn" data-go="v${m}">Cover</button><button class="btn" data-go="n${m}">Notes</button>${S.doodleAll?`<button class="btn" data-go="d${m}">Doodle</button>`:''}${(S.extra[S.year+'-'+m]||[]).map(p=>`<button class="btn" data-go="x${p.id}">${esc(xtitle('x'+p.id))}</button>`).join('')}</div></div>`).join('')}</div>
  <div class="row"><button class="btn" data-go="cover">Front cover</button><button class="btn" data-go="back">Back cover</button></div>`,sh=>{
  sh.onclick=e=>{const y=e.target.closest('[data-y]'),gb=e.target.closest('[data-go]');
   if(y){setYear(S.year+ +y.dataset.y);openContents();return}
@@ -1233,7 +1267,7 @@ function cleanTpl(t){if(!t||typeof t!=='object')return null;
  const sk=strokesClean(t.strokes,600,30000);if(sk)o.strokes=sk;
  const hs=strokesClean(t.hstrokes,400,20000);if(hs&&hs.length){o.hstrokes=hs;o.himg=safeImg(t.himg)||renderHeader(hs)}
  return o}
-function applyTpl(id,all){const t=TPL[id]||S.custom.find(c=>c.id===id);if(!t)return;const m=monthOf(curId())??new Date().getMonth();
+function applyTpl(id,all){if(S.look.uiPages!==false&&UIT[S.look.ui]&&UIT[S.look.ui].tpl){S.look.uiPages=false;toast('Switched your pages to month themes')}const t=TPL[id]||S.custom.find(c=>c.id===id);if(!t)return;const m=monthOf(curId())??new Date().getMonth();
  if(all){S.tplSet=id;S.monthTpl={}}else S.monthTpl[m]=id;
  if(t.items||t.strokes){for(const mm of all?MON.map((_,i)=>i):[m]){const d=pdata('c'+mm);if(curId()==='c'+mm)pushUndo('c'+mm);if(t.items)d.i=[...d.i,...t.items.map(i=>({...i,id:uid(),list:i.list?i.list.map(r=>({...r})):undefined}))];if(t.strokes)d.s=[...d.s,...t.strokes.map(s=>({...s,p:[...s.p]}))]}}
  save();rebuildCurrent();toast(`${t.name} applied to ${all?'every month':MON[m]}`)}
@@ -1244,7 +1278,7 @@ function openTemplates(scope,bm){scope=scope||S.prefs.tplScope||'one';if(S.prefs
  const tile=(id,t,mine)=>`<div class="tile${id===act?' on':''}"><button class="tile" style="box-shadow:none;border:0" data-t="${esc(id)}"><div class="pv" style="background:${col(t.paper)}"><svg viewBox="430 0 370 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${motifShapes({...t,accent:col(t.accent),accent2:col(t.accent2)},bm*97+3,7)}</svg>${t.himg&&safeImg(t.himg)?`<img class="pvh" src="${safeImg(t.himg)}" alt="">`:''}<span style="font-family:'${font(t.head)}',cursive;color:${col(t.ink)}">${MON[bm].slice(0,3)}</span></div><div class="nm">${esc(t.name)}</div></button>${mine?`<div class="tacts">${t.tag&&t.tag!=='any'?`<small class="tag">For ${esc(tagName(t.tag))}</small>`:''}<button class="btn" data-edit="${esc(id)}">Edit</button><button class="btn" data-share="${esc(id)}">Share</button><button class="btn" data-del="${esc(id)}">Delete</button></div>`:''}</div>`;
  const grp=gn=>Object.entries(TPL).filter(([,t])=>t.grp===gn).map(([id,t])=>tile(id,t)).join('');
  const hp=S.headImg[m],ha=S.headImg.all;
- openSheet('Templates',`<div class="seg"><button data-sc="one" class="${scope==='one'?'on':''}">Apply to ${MON[m]}</button><button data-sc="all" class="${scope==='all'?'on':''}">Apply to every month</button></div>
+ openSheet('Templates',`${S.look.uiPages!==false&&UIT[S.look.ui]&&UIT[S.look.ui].tpl?`<div class="note2">Your ${esc(UIT[S.look.ui].name)} app colours are on your pages, so these themes are hidden. Picking a theme below switches to it.<button class="btn sm" data-a="uipoff">Use month themes</button></div>`:''}<div class="seg"><button data-sc="one" class="${scope==='one'?'on':''}">Apply to ${MON[m]}</button><button data-sc="all" class="${scope==='all'?'on':''}">Apply to every month</button></div>
  <h3>Header picture</h3><p class="sub">Put your own photo at the top of ${scope==='all'?'every month':MON[m]}. It shows instead of the drawings.</p>
  <div class="row"><button class="btn" data-a="hpick">${scope==='all'?'Choose a picture for every month':'Choose a picture for '+MON[m]}</button>${hp?`<button class="btn dan" data-a="hdel">Remove ${MON[m]}'s picture</button>`:''}${ha?'<button class="btn dan" data-a="hdelall">Remove the every-month picture</button>':''}</div>
  <h3>${MON[bm]} themes</h3><div class="mchips">${MON.map((n,i)=>`<button class="chipo${i===bm?' on':''}" data-bm="${i}">${n.slice(0,3)}</button>`).join('')}</div>
@@ -1259,6 +1293,7 @@ function openTemplates(scope,bm){scope=scope||S.prefs.tplScope||'one';if(S.prefs
  sh.onclick=e=>{const b=e.target.closest('button');if(!b)return;const all=scope==='all';
   if(b.dataset.sc){openTemplates(b.dataset.sc,bm);return}
   if(b.dataset.bm!=null){openTemplates(scope,+b.dataset.bm);return}
+  if(b.dataset.a==='uipoff'){S.look.uiPages=false;save();rebuildCurrent();openTemplates(scope,bm);return}
   if(b.dataset.a==='hpick'){headTarget={m,all,scope};$('#f-head').click();return}
   if(b.dataset.a==='hdel'){delete S.headImg[m];save();rebuildCurrent();openTemplates(scope,bm);return}
   if(b.dataset.a==='hdelall'){delete S.headImg.all;save();rebuildCurrent();openTemplates(scope,bm);return}
@@ -1318,7 +1353,8 @@ function tplForm(base,scope,editId){const m=monthOf(curId())??new Date().getMont
 function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear();
   openSheet('Customize your planner',`<h3 style="margin-top:6px">App colours</h3>
  <div class="uits">${Object.entries(UIT).map(([k,t])=>`<button type="button" class="uit${(S.look.ui||'classic')===k?' on':''}" data-uit="${k}"><span class="uisw" style="background:${t.ui}"><i style="background:${t.sel}"></i><i style="background:${t.desk}"></i><i style="background:${t.uk}"></i></span><b>${esc(t.name)}</b></button>`).join('')}</div>
- ${UIT[S.look.ui]&&UIT[S.look.ui].tpl?`<div class="row"><button class="btn" data-a="uifull">Match the cover, desk and pages too</button></div>`:''}
+ <label class="check"><input type="checkbox" id="bk-uip"${S.look.uiPages!==false?' checked':''}> Use these app colours on the calendar and pages</label>
+ ${UIT[S.look.ui]&&UIT[S.look.ui].tpl?`<div class="row"><button class="btn" data-a="uifull">Match the cover and desk too</button></div>`:'<p class="sub">Classic keeps each month\'s own theme on the pages.</p>'}
  <h3>Saved themes</h3>
  <p class="sub">A theme remembers your cover, desk, fonts, text colour, month templates, holidays and day-number settings, saved pens, colours and widget designs. Everything else you change here saves by itself.</p>
  ${S.themes.length?S.themes.map((t,i)=>`<div class="thr"><span class="thsw" style="background:${col(t.cover.color)}"></span><span class="thsw" style="background:${col(t.look.desk)}"></span><b>${esc(t.name)}</b><button class="btn sm" data-th="${i}">Use</button><button class="btn sm" data-ths="${i}">Share</button><button class="btn sm dan" data-thd="${i}">Delete</button></div>`).join(''):'<p class="empty">No saved themes yet.</p>'}
@@ -1328,7 +1364,7 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
  <h3>Cover</h3>
  <div class="fld"><span>Cover colour</span>${swOpts('cc',COVERS,col(c.color))}</div>
  <div class="fld"><span>Pattern</span>${chOpts('cp',[['linen','Linen'],['plain','Smooth'],['dots','Polka dots'],['stripes','Stripes'],['plaid','Plaid'],['floral','Floral']],c.pattern)}</div>
- <div class="two"><label class="fld"><span>Title</span><input type="text" id="bk-t" value="${esc(c.title)}" maxlength="40"></label><label class="fld"><span>Subtitle</span><input type="text" id="bk-s" value="${esc(c.sub)}" maxlength="40"></label></div>
+ <div class="two"><label class="fld"><span>Title</span><input type="text" id="bk-t" value="${esc(c.title)}" maxlength="40" placeholder="Onyx Planner"></label><label class="fld"><span>Subtitle</span><input type="text" id="bk-s" value="${esc(c.sub)}" maxlength="40" placeholder="Optional"></label></div>
  <div class="two"><div class="fld"><span>Title font</span>${fontSel('bk-f',font(c.font))}</div><div class="fld"><span>Title colour</span>${swOpts('ci',['#fff8ea','#ffffff','#22223b','#f2cc8f','#ffd166'],col(c.ink,'#fff'))}</div></div>
  <div class="row"><button class="btn" data-a="cph">${c.photo?'Change cover photo':'Add a cover photo'}</button>${c.photo?'<button class="btn dan" data-a="cphx">Remove photo</button>':''}</div>
  <div class="fld"><span>Binding</span>${chOpts('bd',[['rings','Rings'],['band','Rings and elastic band'],['stitched','Stitched']],c.binding)}</div>
@@ -1342,6 +1378,7 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
  <div class="two"><label class="fld"><span>Year</span><select id="bk-y">${Array.from({length:8},(_,i)=>y-2+i).map(v=>`<option${v===S.year?' selected':''}>${v}</option>`).join('')}</select></label>
  <label class="fld"><span>Week starts on</span><select id="bk-w"><option value="0"${st.week===0?' selected':''}>Sunday</option><option value="1"${st.week===1?' selected':''}>Monday</option></select></label></div>
  <div class="fld"><span>Day numbers</span>${chOpts('nums',[['guide','Faint guide to write over'],['off','Blank boxes'],['print','Printed']],st.nums)}</div>
+ <label class="check"><input type="checkbox" id="bk-qon"${st.quotes?' checked':''}> Show my quotes on month covers</label>
  <label class="check"><input type="checkbox" id="bk-h"${st.hol?' checked':''}> Show US holidays</label>
  <label class="check"><input type="checkbox" id="bk-fi"${st.finger?' checked':''}> Draw with my finger (turn off if you use Apple Pencil)</label>
  <h3>Saved pens & colours</h3>
@@ -1353,7 +1390,7 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
  const re=()=>{applyLook();rebuildCurrent();save()};
  pickCb=(n,v)=>{({'bk-f':()=>c.font=v,'bk-tf':()=>L.font=v,'bk-hf':()=>L.head=v,cc:()=>c.color=v,cp:()=>c.pattern=v,ci:()=>c.ink=v,bd:()=>{c.binding=v;renderRings()},rc:()=>{L.ring=v;renderRings()},dk:()=>L.desk=v,pi:()=>{L.ink=v;const x=$('[data-a=inkx]',sh);x&&x.classList.remove('on')},nums:()=>st.nums=v}[n]||(()=>0))();re()};
  sh.oninput=e=>{const t=e.target;if(t.id==='bk-t'){c.title=t.value;re()}if(t.id==='bk-s'){c.sub=t.value;re()}};
- sh.onchange=e=>{const t=e.target;if(t.id==='bk-lauto'&&S.lock){S.lock.auto=t.checked;save();return}if(t.id==='bk-f')c.font=t.value;if(t.id==='bk-tf')L.font=t.value;if(t.id==='bk-hf')L.head=t.value;if(t.id==='bk-w')st.week=+t.value;if(t.id==='bk-h')st.hol=t.checked;
+ sh.onchange=e=>{const t=e.target;if(t.id==='bk-uip'){S.look.uiPages=t.checked;save();rebuildCurrent();return}if(t.id==='bk-qon'){S.set.quotes=t.checked;save();rebuildCurrent();return}if(t.id==='bk-lauto'&&S.lock){S.lock.auto=t.checked;save();return}if(t.id==='bk-f')c.font=t.value;if(t.id==='bk-tf')L.font=t.value;if(t.id==='bk-hf')L.head=t.value;if(t.id==='bk-w')st.week=+t.value;if(t.id==='bk-h')st.hol=t.checked;
   if(t.id==='bk-fi'){st.finger=t.checked;st.fingerChosen=true;updFinger()}if(t.id==='bk-y'){setYear(+t.value);return}re()};
  sh.onclick=e=>{const U=e.target.closest('[data-uit]');if(U){S.look.ui=U.dataset.uit;applyUi();save();openBook();return}
   const T=e.target.closest('[data-th],[data-ths],[data-thd],[data-pd],[data-cd]');
@@ -1369,7 +1406,7 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
   if(a==='thsave'){const n=$('#th-n').value.trim()||`Theme ${S.themes.length+1}`;S.themes.push(snapTheme(n));save();openBook();toast(`Saved theme ${n}`)}
   if(a==='thcopy'){const code=$('#th-out')._code;navigator.clipboard.writeText(code).then(()=>toast('Code copied'),()=>{$('#th-out textarea').select();toast('Select the code and copy it')})}
   if(a==='thimp'){try{const t=cleanTheme(JSON.parse(b64d($('#th-imp').value.trim().replace(/^PPTH1\./,''))));if(!t)throw 0;S.themes.push(t);save();openBook();toast(`Imported ${t.name}. Tap Use to switch to it.`)}catch(_){toast("That code doesn't look right. Check it was copied in full.")}}
-  if(a==='uifull'){const t=UIT[S.look.ui];if(t&&t.tpl){S.look.desk=t.desk;S.cover.color=t.cover;S.cover.ink=t.cink;S.tplSet=t.tpl;S.monthTpl={};save();applyLook();renderRings();makeIcon();rebuildCurrent();openBook();toast(`Everything now matches ${t.name}`)}}
+  if(a==='uifull'){const t=UIT[S.look.ui];if(t&&t.tpl){S.look.desk=t.desk;S.cover.color=t.cover;S.cover.ink=t.cink;save();applyLook();renderRings();makeIcon();rebuildCurrent();openBook();toast(`Everything now matches ${t.name}`)}}
   if(a==='lset')setPasscode(false);if(a==='lchg')setPasscode(true);if(a==='loff')passOff();if(a==='lnow')lockNow();
   if(a==='inkx'){L.ink='';$$('.opts[data-name=pi] .sw',sh).forEach(x=>x.classList.remove('on'));b.classList.add('on');re()}
   if(a==='dph')$('#f-desk').click();if(a==='dphx'){L.deskPhoto='';re();openBook()}if(a==='cph')$('#f-cover').click();if(a==='cphx'){c.photo='';re();openBook()}
@@ -1392,7 +1429,7 @@ function snapTheme(name){const ids=new Set([S.tplSet,...Object.values(S.monthTpl
 function cleanTheme(t){if(!t||typeof t!=='object'||!t.cover||!t.look)return null;const c=t.cover,l=t.look;
  const o={name:String(t.name||'Shared theme').slice(0,40),
   cover:{color:col(c.color,'#e07a5f'),pattern:['linen','plain','dots','stripes','plaid','floral'].includes(c.pattern)?c.pattern:'linen',title:String(c.title??'My Planner').slice(0,40),sub:String(c.sub??'').slice(0,40),font:font(c.font),ink:col(c.ink,'#fff8ea'),binding:['rings','band','stitched'].includes(c.binding)?c.binding:'rings'},
-  look:{ui:UIT[l.ui]?l.ui:'classic',desk:col(l.desk,'#3d405b'),font:font(l.font),head:FONTS.includes(l.head)?l.head:'',ink:l.ink?col(l.ink):'',ring:col(l.ring,'#c7c9d3')},
+  look:{ui:UIT[l.ui]?l.ui:'classic',uiPages:l.uiPages!==false,desk:col(l.desk,'#3d405b'),font:font(l.font),head:FONTS.includes(l.head)?l.head:'',ink:l.ink?col(l.ink):'',ring:col(l.ring,'#c7c9d3')},
   tplSet:okTplId(t.tplSet)?t.tplSet:'holidays',monthTpl:{},nums:['guide','off','print'].includes(t.nums)?t.nums:'guide',week:t.week===1?1:0,hol:t.hol!==false,
   widgets:(Array.isArray(t.widgets)?t.widgets:[]).filter(w=>w&&(w.k==='note'||w.k==='todo')).slice(0,20).map(w=>({k:w.k,name:String(w.name||'Widget').slice(0,40),title:String(w.title||'').slice(0,60),txt:w.k==='note'?String(w.txt||'').slice(0,1000):undefined,list:w.k==='todo'&&Array.isArray(w.list)?w.list.slice(0,30).map(r=>({t:String(r.t||'').slice(0,100),d:false})):undefined,bg:col(w.bg,'#ffec99'),color:col(w.color),font:font(w.font),shape:['square','round','fold','tape','torn','circle'].includes(w.shape)?w.shape:'square',fs:clamp(+w.fs||24,14,48),w:clamp(+w.w||260,40,700),h:clamp(+w.h||220,40,900)})),
   myColors:(Array.isArray(t.myColors)?t.myColors:[]).filter(x=>/^#[0-9a-f]{6}$/i.test(x)).slice(0,8),
@@ -1441,7 +1478,7 @@ function lassoMove(e){if(!g||!LS||(g.k!=='move'&&g.k!=='scale'))return;const sc=
  const d=pdata(LS.id);d.s=d.s.map((s,i)=>{const j=LS.idx.indexOf(i);return j<0?s:ns[j]});LS.box=nb;renderLbox();
  if(!g.pend){g.pend=true;tick(()=>{if(g)g.pend=false;renderInk(curEl)})}}
 function lassoUp(){if(g&&g.moved){renderInk(curEl);save()}g=null}
-function pageName(y,id){if(id==='cover')return 'Cover';if(id==='back')return 'Back cover';const m=/^[cn](\d+)$/.exec(id);if(m)return `${MON[+m[1]]} ${y} ${id[0]==='c'?'calendar':'notes'}`;
+function pageName(y,id){if(id==='cover')return 'Cover';if(id==='back')return 'Back cover';const m=/^[cnvd](\d+)$/.exec(id);if(m)return `${MON[+m[1]]} ${y} ${{c:'calendar',n:'notes',v:'cover',d:'doodle'}[id[0]]}`;
  for(let mm=0;mm<12;mm++)if((S.extra[y+'-'+mm]||[]).some(p=>'x'+p.id===id))return `${MON[mm]} ${y}, added page`;return 'A page'}
 function goToPage(y,id){if(y!==S.year){S.year=y;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(y);buildPages();let i=PAGES.indexOf(id);if(i<0)i=1;cur=i;S.last=i;save();rebuildCurrent();return 0}const i=PAGES.indexOf(id);if(i>=0&&i!==cur){goTo(i);return 780}return 0}
 function searchAll(q){q=q.trim().toLowerCase();if(q.length<2)return[];const out=[],T=dn(today());
@@ -1490,17 +1527,42 @@ function setPasscode(change){
  if(change&&S.lock)showPad({title:'Current passcode',sub:'Enter your current passcode first',bad:'Wrong passcode.',cancel:()=>openBook(),done:async c=>{if(await hashCode(c,S.lock.salt)!==S.lock.hash)return false;setTimeout(go,20);return true}});else go()}
 function passOff(){if(!S.lock)return;showPad({title:'Turn off passcode',sub:'Enter your passcode to turn it off',bad:'Wrong passcode.',cancel:()=>openBook(),done:async c=>{if(await hashCode(c,S.lock.salt)!==S.lock.hash)return false;S.lock=null;flush();toast('Passcode turned off');setTimeout(openBook,50);return true}})}
 addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.lock&&S.lock.auto!==false)lockNow()});
+/* walk-through tour */
+const TOUR=[
+ {t:'Welcome to your planner',p:'This short tour shows you the basics. It takes less than a minute.'},
+ {sel:'#book',t:'Your planner book',p:'Swipe across the page to turn it like a real book. Pinch with two fingers to zoom in and out.'},
+ {sel:'#tools',t:'Pens and erasers',p:'Pick a pen, pencil, brush or marker, then write with your Apple Pencil or finger. The dotted loop at the end lets you move or resize something you drew.'},
+ {sel:'#props',t:'Colours and size',p:'Choose a colour, a size and how see-through it is. Tap the star to save a favourite pen.'},
+ {sel:'[data-tool="hand"]',t:'The hand',p:'Pick the hand, then tap any day to add events and tasks. They can repeat every day, week, month or year. The hand also moves stickers and notes.'},
+ {sel:'#b-add',t:'Add fun things',p:'Add stickers, your own photos and stickers, sticky notes, to-do lists and text.'},
+ {sel:'#plabel',t:'Pages',p:'Tap the page name to add weekly, daily, habit, mood, doodle and other pages, or to save a page as a picture.'},
+ {sel:'#b-tpl',t:'Month themes',p:'Every month has 10 themes to choose from. You can also draw your own theme or put your photo at the top.'},
+ {sel:'#b-book',t:'Make it yours',p:'Change the cover, its name, the app colours, fonts, and add a passcode.'},
+ {sel:'#b-search',t:'Search',p:'Find any event or note in seconds.'},
+ {sel:'#b-help',t:'Need help later?',p:'Tap the question mark any time to read the guide or take this tour again. Enjoy your planner!'}];
+function startTour(){closeSheet();const old=$('#tour');if(old)old.remove();let i=0;const ov=document.createElement('div');ov.id='tour';
+ ov.innerHTML='<div class="tspot"></div><div class="tbub" role="dialog" aria-live="polite"><b></b><p></p><div class="tnav"><span class="tcount"></span><button class="btn sm" data-tb>Back</button><button class="btn sm pri" data-tn>Next</button></div><button class="tskip" data-ts>Skip the tour</button></div>';
+ document.body.appendChild(ov);const spot=$('.tspot',ov),bub=$('.tbub',ov);
+ const show=()=>{const s=TOUR[i],el=s.sel&&$(s.sel);$('b',bub).textContent=s.t;$('p',bub).textContent=s.p;$('.tcount',bub).textContent=`${i+1} of ${TOUR.length}`;$('[data-tb]',bub).style.visibility=i?'visible':'hidden';$('[data-tn]',bub).textContent=i===TOUR.length-1?'Done':'Next';
+  const W=innerWidth,H=innerHeight,bw=Math.min(340,W-24);bub.style.width=bw+'px';const bh=bub.offsetHeight||180,r=el&&el.getBoundingClientRect();
+  if(!r||!r.width){spot.style.cssText=`left:${W/2}px;top:${H/2}px;width:0;height:0`;bub.style.left=Math.max(12,(W-bw)/2)+'px';bub.style.top=Math.max(12,(H-bh)/2)+'px';return}
+  const p=8;spot.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
+  let top;if(r.height>H*.5)top=H-bh-24;else if(r.bottom+16+bh<H)top=r.bottom+16;else top=Math.max(12,r.top-16-bh);
+  bub.style.left=clamp(r.left+r.width/2-bw/2,12,W-bw-12)+'px';bub.style.top=top+'px'};
+ const end=()=>{ov.remove();removeEventListener('resize',show);S.prefs.toured=true;save()};
+ ov.onclick=e=>{if(e.target.closest('[data-tn]')){if(i<TOUR.length-1){i++;show()}else end()}else if(e.target.closest('[data-tb]')){if(i>0){i--;show()}}else if(e.target.closest('[data-ts]'))end()};
+ addEventListener('resize',show);show();setTimeout(show,60)}
 /* ---------- boot ---------- */
 async function boot(){await DB.open();let s=await DB.get('state');const first=!s||!s.v;S=first?seed():migrate(s);buildPages();
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
  applyLook();buildBars();updFinger();renderRings();makeIcon();
- const t=new Date();cur=S.last>0&&!first?clamp(S.last,0,PAGES.length-1):(S.year===t.getFullYear()?PAGES.indexOf('c'+t.getMonth()):1);
+ cur=0;
  $('#boot').remove();curEl=buildPage(curId());book.insertBefore(curEl,$('#rings'));layout();mountPage(curEl);updLabel();if(S.lock)lockNow();
  setTimeout(checkUpdate,4000);
  try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
  setTimeout(()=>{try{if(navigator.onLine&&document.fonts)FONTS.forEach(f=>document.fonts.load(`700 20px "${f}"`).catch(()=>{}))}catch(_){}},5000);
  if(first)flush();
- if(!S.prefs.helped){S.prefs.helped=true;save();setTimeout(openHelp,700)}}
+ if(!S.prefs.toured)setTimeout(startTour,800);}
 boot();
 }
 </script>

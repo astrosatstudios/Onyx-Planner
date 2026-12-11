@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Paper planner</title>
-<meta name="claude:search" content="A paper-style monthly planner book with a customizable cover, ring binding and page-turn animation. Write and draw on each month with Apple Pencil or a finger using pen, pencil, brush, highlighter, marker and calligraphy tools plus erasers, and pinch to zoom. Add recurring events and tasks, sticky notes, to-do lists, photos, emoji and stickers, and apply seasonal or holiday month templates or design and share your own. Save favourite pens, colours and whole themes, and share themes with friends. Similar to a digital planner or bullet journal app.">
-<meta name="app-version" content="2026.12.11-4">
+<title>Onyx-Planner</title>
+<meta name="claude:search" content="Onyx-Planner is a paper-style monthly planner book with a customizable cover, ring binding and page-turn animation. Write and draw on each month with Apple Pencil or a finger using pen, pencil, brush, highlighter, marker and calligraphy tools plus erasers, and pinch to zoom. Add recurring events and tasks, sticky notes, to-do lists, photos, emoji and stickers, and apply seasonal or holiday month templates or design and share your own. Save favourite pens, colours and whole themes, and share themes with friends. Similar to a digital planner or bullet journal app.">
+<meta name="app-version" content="2026.12.11-6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Planner">
+<meta name="apple-mobile-web-app-title" content="Onyx-Planner">
 <meta name="theme-color" content="#3d405b">
 <link rel="apple-touch-icon" id="ati" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@500;700&family=Dancing+Script:wght@600&family=Fredoka:wght@500;600&family=Homemade+Apple&family=Indie+Flower&family=Nunito:wght@400;600;700;800&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:wght@600;800&family=Shadows+Into+Light&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@500;700&family=Dancing+Script:wght@600&family=Fredoka:wght@500;600&family=Homemade+Apple&family=Indie+Flower&family=Nunito:wght@400;600;700;800&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:wght@600;800&family=Shadows+Into+Light&family=Special+Elite&family=Great+Vibes&family=Sacramento&family=Satisfy&family=Kalam:wght@400;700&family=Gloria+Hallelujah&family=Architects+Daughter&family=Covered+By+Your+Grace&family=Reenie+Beanie&family=Nothing+You+Could+Do&family=Gochi+Hand&family=Delius&family=Comfortaa:wght@500;700&family=Quicksand:wght@500;700&family=Lobster&family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600&family=Abril+Fatface&family=Righteous&display=swap">
 <style>
 /* VOICE everyday, warm and crafty: a real paper planner you love to write in
    IDEA a ring-bound planner book lying on a desk, cover first, months inside
@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cov::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,0) 8%,rgba(255,255,255,.1) 9%,rgba(0,0,0,0) 13%),radial-gradient(130% 95% at 55% 40%,transparent 55%,rgba(0,0,0,.28));pointer-events:none}
 .cplate{position:absolute;left:100px;right:96px;top:300px;text-align:center}
 .cplate.up{top:120px}
-.ct{font-size:92px;line-height:1.05;overflow-wrap:anywhere;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.ct{font-size:92px;line-height:1.05;overflow-wrap:normal;white-space:normal;text-shadow:0 2px 0 rgba(0,0,0,.12)}
 .cs{font:700 32px Nunito;margin-top:16px;opacity:.85}
 .cphoto{position:absolute;left:210px;width:420px;top:420px;height:440px;background:#fff;padding:16px 16px 60px;box-shadow:0 10px 26px rgba(0,0,0,.35);transform:rotate(-2deg)}
 .cphoto img{width:100%;height:100%;object-fit:cover;display:block}
@@ -131,10 +131,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .drag .iact{display:none}
 #scrim{position:fixed;inset:0;background:rgba(20,18,35,.5);display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));z-index:50}
 #scrim[hidden]{display:none}
-#sheet{background:#fff;border-radius:20px;width:min(580px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45);-webkit-user-select:text;user-select:text}
+#sheet{background:#fff;border-radius:20px;width:min(580px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45);-webkit-user-select:text;user-select:text}
 .sh-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 4px 22px}
 .sh-h h2{margin:0;font:800 22px/1.2 Nunito}
-.sh-b{padding:4px 22px 22px;overflow:auto;overscroll-behavior:contain}
+.sh-b{padding:4px 22px 22px;overflow:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sh-b h3{font:800 16px Nunito;margin:22px 0 10px}
 .sub{color:var(--mut);margin:4px 0 10px}
 .fld{display:grid;gap:6px;margin:14px 0}
@@ -188,6 +188,29 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 #toast.show{opacity:1}
 #upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);background:#fff;border-radius:16px;padding:6px 6px 6px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 34px rgba(0,0,0,.4);z-index:55;font-weight:800;width:max-content;max-width:calc(100% - 24px)}
 #upd[hidden]{display:none}
+.fontg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;max-height:232px;overflow:auto;padding:3px;overscroll-behavior:contain}
+.fo{min-height:48px;border:1.5px solid #d4d0e0;border-radius:10px;background:#fff;font-size:19px;line-height:1.1;padding:4px 8px;color:var(--uk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo.on{border-color:var(--sel);background:var(--hi);color:var(--sel)}
+.it-img img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;pointer-events:none}
+.pastezone{min-height:96px;border:2px dashed #c9c3dc;border-radius:14px;padding:14px;font:16px Nunito;color:var(--uk);background:#faf9fd;-webkit-user-select:text;user-select:text;outline:none}
+.pastezone:focus{border-color:var(--sel)}
+.pastezone:empty::before{content:attr(data-ph);color:var(--mut)}
+.pastezone img{max-height:80px}
+.mys{position:relative}
+.mys button[data-ms]{width:100%;height:96px;border:0;border-radius:12px;padding:8px;display:grid;place-items:center;background:repeating-conic-gradient(#f1eff6 0 25%,#fbfaff 0 50%) 0 0/16px 16px}
+.mys img{max-width:100%;max-height:80px}
+.msx{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#25233a;color:#fff;font:800 18px/1 Nunito;padding:0}
+.flap{position:absolute;left:0;top:0;width:800px;height:1060px;transform-origin:0 0;z-index:4;overflow:hidden;pointer-events:none}
+.cshadow{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none;border-radius:3px 12px 12px 3px}
+.strip{position:absolute;left:0;top:0;width:1000px;height:3000px;transform-origin:0 0;pointer-events:none}
+.fsh{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.07) 26px,rgba(255,255,255,.5) 110px,rgba(255,255,255,.12) 260px,rgba(0,0,0,.06) 1000px)}
+.csh{background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.16) 34px,rgba(0,0,0,0) 120px)}
+.tsh{z-index:30;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(0,0,0,0) 80px)}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--ln);align-items:flex-start}
+.si{flex:none;width:44px;height:44px;border-radius:12px;background:var(--hi);color:var(--sel);display:grid;place-items:center}
+.si svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step b{font-size:17px}
+.step p{margin:2px 0 0;color:var(--mut)}
 .thr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
 .thr b{flex:1;min-width:110px}
 .thsw{flex:none;width:24px;height:24px;border-radius:7px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
@@ -204,6 +227,7 @@ details summary{font-weight:800;min-height:44px;display:flex;align-items:center;
       <button class="ib" id="b-book" title="Customize book" aria-label="Customize book"></button>
       <button class="ib" id="b-contents" title="Months" aria-label="Jump to a month"></button>
       <button class="ib" id="b-tpl" title="Templates" aria-label="Month templates"></button>
+      <button class="ib" id="b-help" title="How to use" aria-label="How to use"></button>
     </div>
     <div class="bar" id="tools"></div>
     <div class="bar" id="props"></div>
@@ -233,6 +257,7 @@ details summary{font-weight:800;min-height:44px;display:flex;align-items:center;
 <div id="upd" hidden role="status"><span>A new version of your planner is ready.</span><button class="btn pri sm" id="upd-go">Update now</button><button class="ib" id="upd-x" aria-label="Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="toast" role="status"></div>
 <input type="file" id="f-photo" accept="image/*" hidden>
+<input type="file" id="f-stk" accept="image/*" multiple hidden>
 <input type="file" id="f-cover" accept="image/*" hidden>
 <input type="file" id="f-import" accept=".json,application/json" hidden>
 <script>
@@ -251,7 +276,7 @@ const dow=s=>{const p=pd(s);return new Date(p.y,p.m,p.d).getDay()};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WDN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const FONTS=['Patrick Hand','Caveat','Shadows Into Light','Indie Flower','Homemade Apple','Dancing Script','Pacifico','Amatic SC','Playfair Display','Fredoka','Nunito','Special Elite'];
+const FONTS=['Patrick Hand','Caveat','Shadows Into Light','Indie Flower','Homemade Apple','Dancing Script','Pacifico','Amatic SC','Playfair Display','Fredoka','Nunito','Special Elite','Great Vibes','Sacramento','Satisfy','Kalam','Gloria Hallelujah','Architects Daughter','Covered By Your Grace','Reenie Beanie','Nothing You Could Do','Gochi Hand','Delius','Comfortaa','Quicksand','Lobster','Cinzel','Cormorant Garamond','Abril Fatface','Righteous'];
 const font=f=>FONTS.includes(f)?f:'Patrick Hand';
 const col=(c,d='#22223b')=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:d;
 const safeImg=s=>/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(s||'')?s:'';
@@ -285,6 +310,7 @@ const IC={
  zo:sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M7.5 10.5h6"/>'),
  zi:sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M7.5 10.5h6M10.5 7.5v6"/>'),
  x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+ help:sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.4a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><path d="M12 17.3v.2"/>'),
  star:sv('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'),
  smile:sv('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/>'),
  photo:sv('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>'),
@@ -426,12 +452,12 @@ function flush(){clearTimeout(saveT);if(S)DB.set('state',S)}
 addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
 
 function fresh(){const t=new Date();return{v:1,year:t.getFullYear(),
- cover:{color:'#e07a5f',pattern:'linen',title:'My Planner',sub:String(t.getFullYear()),font:'Playfair Display',ink:'#fff8ea',photo:'',binding:'rings'},
+ cover:{color:'#e07a5f',pattern:'linen',title:'MidnightOnyx',sub:String(t.getFullYear()),font:'Playfair Display',ink:'#fff8ea',photo:'',binding:'rings'},
  look:{desk:'#3d405b',font:'Patrick Hand',head:'',ink:'',ring:'#c7c9d3'},
  tplSet:'holidays',monthTpl:{},custom:[],widgets:[],events:[],pages:{},
  set:{finger:true,fingerChosen:false,hol:true,nums:'guide',week:0},
- tool:{t:'pen',c:'#22223b',o:1,sz:{pen:3,pencil:4,brush:7,marker:9,sharpie:5,calli:5,eraser:12,serase:12}},recent:[],last:-1,myColors:[],pens:[],themes:[],prefs:{}}}
-function migrate(s){const f=fresh(),A=v=>Array.isArray(v)?v:[];return{...f,...s,myColors:A(s.myColors),pens:A(s.pens),themes:A(s.themes),prefs:s.prefs&&typeof s.prefs==='object'?s.prefs:{},cover:{...f.cover,...s.cover},look:{...f.look,...s.look},set:{...f.set,...s.set},tool:{...f.tool,...s.tool,sz:{...f.tool.sz,...(s.tool||{}).sz}},events:Array.isArray(s.events)?s.events:[],pages:s.pages&&typeof s.pages==='object'?s.pages:{},custom:Array.isArray(s.custom)?s.custom:[],widgets:Array.isArray(s.widgets)?s.widgets:[],monthTpl:s.monthTpl||{}}}
+ tool:{t:'pen',c:'#22223b',o:1,sz:{pen:3,pencil:4,brush:7,marker:9,sharpie:5,calli:5,eraser:12,serase:12}},recent:[],last:-1,myStickers:[],myColors:[],pens:[],themes:[],prefs:{}}}
+function migrate(s){const f=fresh(),A=v=>Array.isArray(v)?v:[];if(s.cover&&(s.cover.title==='My Planner'||s.cover.title==null))s.cover={...s.cover,title:'MidnightOnyx'};return{...f,...s,myStickers:A(s.myStickers),myColors:A(s.myColors),pens:A(s.pens),themes:A(s.themes),prefs:s.prefs&&typeof s.prefs==='object'?s.prefs:{},cover:{...f.cover,...s.cover},look:{...f.look,...s.look},set:{...f.set,...s.set},tool:{...f.tool,...s.tool,sz:{...f.tool.sz,...(s.tool||{}).sz}},events:Array.isArray(s.events)?s.events:[],pages:s.pages&&typeof s.pages==='object'?s.pages:{},custom:Array.isArray(s.custom)?s.custom:[],widgets:Array.isArray(s.widgets)?s.widgets:[],monthTpl:s.monthTpl||{}}}
 function seed(){const s=fresh(),t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate(),T=today();
  const plus=k=>fromDn(dn(T)+k);
  s.events=[
@@ -483,7 +509,9 @@ function buildPage(id){const el=document.createElement('div');el.className='page
  if(id==='cover'||id==='back')el.innerHTML=coverHTML(id==='back');
  else{el.style.cssText=styleVars(styleFor(monthOf(id)));el.innerHTML=`<div class="paper">${paperHTML(id)}</div><div class="items"></div><canvas class="ink"></canvas><canvas class="live"></canvas>`}
  return el}
-function mountPage(el){if($('.ink',el)){sizeInk(el);renderInk(el);renderItems(el)}}
+function fitCover(el){const ct=$('.ct',el);if(!ct)return;let fs=92;ct.style.fontSize=fs+'px';while(fs>32&&ct.scrollWidth>ct.clientWidth+1){fs-=3;ct.style.fontSize=fs+'px'}}
+function mountPage(el){fitCover(el);if($('.ink',el)){sizeInk(el);renderInk(el);renderItems(el)}}
+try{document.fonts&&document.fonts.ready.then(()=>{if(curEl)fitCover(curEl)})}catch(_){}
 function refreshPaper(){if(!curEl||!$('.paper',curEl))return;curEl.style.cssText=styleVars(styleFor(monthOf(curId())));$('.paper',curEl).innerHTML=paperHTML(curId())}
 function rebuildCurrent(){const nu=buildPage(curId());book.replaceChild(nu,curEl);curEl=nu;mountPage(nu);updLabel()}
 function renderRings(){let r=$('#rings');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','svg');r.id='rings';book.appendChild(r)}
@@ -536,6 +564,7 @@ function itemHTML(it,sel){
  switch(it.k){
   case 'emoji':inner=`<span style="font-size:${Math.round(Math.min(it.w,it.h)*.82)}px">${esc(it.ch)}</span>`;break;
   case 'sticker':inner=stkSVG(it.key);break;
+  case 'img':inner=`<img src="${safeImg(it.src)}" alt="" draggable="false">`;break;
   case 'photo':inner=`<div class="ph fr-${['polaroid','plain','round','tape'].includes(it.fr)?it.fr:'polaroid'}"><img src="${safeImg(it.src)}" alt="">${it.fr==='polaroid'&&it.cap?`<div class="cap">${esc(it.cap)}</div>`:''}</div>`;break;
   case 'text':inner=`<div class="tx" style="font-family:'${font(it.font)}',cursive;color:${col(it.color)};font-size:${+it.fs||30}px">${esc(it.txt)}</div>`;break;
   default:inner=`<div class="note shape-${['square','round','fold','tape','torn','circle'].includes(it.shape)?it.shape:'square'}" style="background:${col(it.bg,'#ffec99')};color:${col(it.color)};font-family:'${font(it.font)}',cursive;font-size:${+it.fs||24}px">${it.title?`<b>${esc(it.title)}</b>`:''}${it.k==='todo'?(it.list||[]).map((r,i)=>`<div class="tr${r.d?' on':''}" data-ti="${i}"><span class="cb${r.d?' on':''}"></span><span>${esc(r.t)}</span></div>`).join(''):esc(it.txt||'')}</div>`}
@@ -573,15 +602,59 @@ new ResizeObserver(()=>layout()).observe(stage);
 /* ---------- page turning ---------- */
 function updLabel(){const id=curId(),m=monthOf(id);$('#plabel').textContent=id==='cover'?'Cover':id==='back'?'Back cover':id[0]==='c'?`${MON[m]} ${S.year}`:`${MON[m]} notes`;
  $('#b-prev').disabled=cur===0;$('#b-next').disabled=id==='back';updUR()}
-function goTo(idx,dir){idx=clamp(idx,0,PAGES.length-1);if(idx===cur||flipping)return;dir=dir||(idx>cur?1:-1);selId=null;
- const old=curEl,nu=buildPage(PAGES[idx]);cur=idx;S.last=idx;z=1;tx=ty=0;apply(true);
+/* page turning: the page peels back under the finger, showing its back and a soft shadow */
+const PW=800,PH=1060,RECT=[[0,0],[PW,0],[PW,PH],[0,PH]];
+function clipHalf(pl,M,n,pos){const out=[],s=p=>((p[0]-M[0])*n[0]+(p[1]-M[1])*n[1])*(pos?1:-1);
+ for(let i=0;i<pl.length;i++){const a=pl[i],b=pl[(i+1)%pl.length],sa=s(a),sb=s(b);if(sa>=0)out.push(a);if((sa>=0)!==(sb>=0)){const t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
+function clipConvex(pl,cv){let cx=0,cy=0;cv.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=cv.length;cy/=cv.length;let out=pl;
+ for(let i=0;i<cv.length&&out.length;i++){const a=cv[i],b=cv[(i+1)%cv.length];let n=[a[1]-b[1],b[0]-a[0]];if((cx-a[0])*n[0]+(cy-a[1])*n[1]<0)n=[-n[0],-n[1]];out=clipHalf(out,a,n,true)}return out}
+const polyCss=pl=>pl.length>2?`polygon(${pl.map(p=>`${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')})`:'polygon(0 0,0 0,0 0)';
+const stripAt=(el,M,ang)=>{el.style.transform=`translate(${M[0].toFixed(1)}px,${M[1].toFixed(1)}px) rotate(${ang.toFixed(4)}rad) translate(0,-1500px)`};
+let curl=null;
+function nextTarget(d){if(d>0&&curId()==='n11')return{idx:PAGES.indexOf('c0'),dy:1};const i=cur+d;return i<0||i>=PAGES.length?null:{idx:i,dy:0}}
+const backColor=T=>$('.cov',T)?'#efe9df':(T.style.getPropertyValue('--pp')||'#fffdf8');
+function curlStart(dir,sy,tg){tg=tg||nextTarget(dir);if(!tg||flipping||tg.idx===cur&&!tg.dy)return false;
+ const oldSub=S.cover.sub;if(tg.dy){S.year+=tg.dy;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(S.year)}
+ selId=null;z=1;tx=ty=0;apply(true);
+ const old=curEl,nu=buildPage(PAGES[tg.idx]),prevCur=cur;
  if(dir>0)book.insertBefore(nu,old);else book.insertBefore(nu,old.nextSibling);
- curEl=nu;mountPage(nu);updLabel();save();
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!old.animate){old.remove();return}
- flipping=true;const f=dir>0?old:nu;f.style.zIndex=3;f.classList.add('turn');
- const an=f.animate(dir>0?[{transform:'rotateY(0deg)'},{transform:'rotateY(-100deg)'}]:[{transform:'rotateY(-100deg)'},{transform:'rotateY(0deg)'}],{duration:430,easing:dir>0?'cubic-bezier(.45,.05,.55,.95)':'cubic-bezier(.2,.6,.35,1)'});
- let done=false;const end=()=>{if(done)return;done=true;old.remove();nu.style.zIndex='';nu.classList.remove('turn');flipping=false};an.onfinish=end;setTimeout(end,700)}
-const turn=d=>{if(d>0&&curId()==='n11'&&!flipping){S.year++;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(S.year);cur=PAGES.length-1;goTo(PAGES.indexOf('c0'),1);toast(`Welcome to ${S.year}`);return}goTo(cur+d,d)};
+ cur=tg.idx;curEl=nu;mountPage(nu);
+ const T=dir>0?old:nu,U=dir>0?nu:old;T.style.zIndex=3;
+ const fl=document.createElement('div');fl.className='flap';fl.style.background=backColor(T);fl.innerHTML='<div class="strip fsh"></div>';
+ const cs=document.createElement('div');cs.className='cshadow';cs.innerHTML='<div class="strip csh"></div>';
+ const ts=document.createElement('div');ts.className='strip tsh';T.appendChild(ts);
+ book.insertBefore(cs,T);book.insertBefore(fl,T.nextSibling);
+ const cy=sy<300?0:sy>760?PH:sy;
+ curl={dir,old,nu,T,U,fl,cs,ts,C:[PW,cy],prevCur,dy:tg.dy||0,oldSub,P:null};flipping=true;
+ setCurl(dir>0?[PW,cy]:[-PW,cy]);return true}
+function setCurl(P){const c=curl;if(!c)return;const C=c.C;let px=P[0],py=clamp(P[1],C[1]-240,C[1]+240);
+ const hy=py-C[1],L0=Math.hypot(px,hy);if(L0>PW){px=px*PW/L0;py=C[1]+hy*PW/L0}
+ c.P=[px,py];const vx=C[0]-px,vy=C[1]-py,L=Math.hypot(vx,vy);
+ if(L<.5){c.T.style.clipPath='';c.fl.style.display='none';c.cs.style.display='none';return}
+ c.fl.style.display='';c.cs.style.display='';
+ const n=[vx/L,vy/L],d=[-n[1],n[0]],M=[(C[0]+px)/2,(C[1]+py)/2],ang=Math.atan2(n[1],n[0]);
+ c.T.style.clipPath=polyCss(clipHalf(RECT,M,n,false));
+ const refl=p=>{const qx=p[0]-M[0],qy=p[1]-M[1],k=qx*d[0]+qy*d[1];return[M[0]+2*k*d[0]-qx,M[1]+2*k*d[1]-qy]};
+ c.fl.style.clipPath=polyCss(clipConvex(clipHalf(RECT,M,n,true),RECT.map(refl)));
+ const a=2*d[0]*d[0]-1,b=2*d[0]*d[1],e=2*d[1]*d[1]-1;
+ c.fl.style.transform=`matrix(${a},${b},${b},${e},${M[0]-(a*M[0]+b*M[1])},${M[1]-(b*M[0]+e*M[1])})`;
+ stripAt(c.fl.firstChild,M,ang);stripAt(c.cs.firstChild,M,ang);stripAt(c.ts,M,ang+Math.PI);
+ const dep=clamp(L/(2*PW),0,1);c.cs.style.opacity=String(Math.min(1,dep*5)*(1-dep*.5))}
+function animCurl(to,dur,lift,done){const c=curl,from=c.P.slice(),t0=performance.now();
+ const step=now=>{if(curl!==c)return;const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  setCurl([from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e-lift*Math.sin(Math.PI*e)]);if(t<1)tick(step);else done()};
+ tick(step)}
+function tick(f){let ran=false;const go=()=>{if(!ran){ran=true;f(performance.now())}};requestAnimationFrame(go);setTimeout(go,34)}
+function curlFinish(commit,fast){const c=curl;if(!c)return;const cy=c.C[1],to=(c.dir>0)===commit?[-PW,cy]:[PW,cy];
+ const dist=Math.abs(to[0]-c.P[0])/(2*PW);animCurl(to,Math.max(150,(fast?360:600)*dist),0,()=>curlDone(commit))}
+function curlDone(commit){const c=curl;if(!c)return;curl=null;c.fl.remove();c.cs.remove();c.ts.remove();c.T.style.clipPath='';c.T.style.zIndex='';
+ if(commit){c.old.remove();S.last=cur;save();if(c.dy)toast(`Welcome to ${S.year}`)}
+ else{c.nu.remove();cur=c.prevCur;curEl=c.old;if(c.dy){S.year-=c.dy;S.cover.sub=c.oldSub}}
+ updLabel();flipping=false}
+function goTo(idx,dir,tg){idx=clamp(idx,0,PAGES.length-1);tg=tg||{idx,dy:0};if((idx===cur&&!tg.dy)||flipping)return;dir=dir||(idx>cur?1:-1);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(tg.dy){S.year+=tg.dy;if(/^\d{4}$/.test(S.cover.sub))S.cover.sub=String(S.year)}selId=null;z=1;tx=ty=0;apply(true);const nu=buildPage(PAGES[idx]);book.replaceChild(nu,curEl);cur=idx;S.last=idx;curEl=nu;mountPage(nu);updLabel();save();return}
+ if(!curlStart(dir,PH,tg))return;animCurl(dir>0?[-PW,PH]:[PW,PH],720,230,()=>curlDone(true))}
+const turn=d=>{const tg=nextTarget(d);if(tg)goTo(tg.idx,d,tg)};
 
 /* ---------- pointer input ---------- */
 const P=new Map();let mode=null,g=null,live=null,penDown=false,penT=0,down=null,lastTap={id:null,t:0};
@@ -603,12 +676,16 @@ stage.addEventListener('pointerdown',e=>{
 stage.addEventListener('pointermove',e=>{const pt=P.get(e.pointerId);if(!pt)return;pt.x=e.clientX;pt.y=e.clientY;
  if(mode==='pinch')pinchMove();
  else if(mode==='draw'&&live&&e.pointerId===live.pid)addPts(e);
- else if(mode==='nav'&&e.pointerId===down.id){if(z>1.01){tx=g.tx0+e.clientX-down.x;ty=g.ty0+e.clientY-down.y;apply()}}
+ else if(mode==='nav'&&e.pointerId===down.id){if(z>1.01){tx=g.tx0+e.clientX-down.x;ty=g.ty0+e.clientY-down.y;apply()}
+  else if(g.curl&&curl){const k=book.getBoundingClientRect().width/800,dx=(e.clientX-down.x)/k,dy=(e.clientY-down.y)/k;g.hist.push([e.clientX/k,performance.now()]);if(g.hist.length>6)g.hist.shift();setCurl([(curl.dir>0?PW:-PW)+2*dx,curl.C[1]+dy*.8])}
+  else if(!g.noCurl&&!flipping){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)>14&&Math.abs(dx)>1.2*Math.abs(dy)){if(curlStart(dx<0?1:-1,toPage({clientX:down.x,clientY:down.y})[1])){g.curl=true;g.hist=[]}else g.noCurl=true}}}
  else if(mode==='item'&&e.pointerId===down.id)itemMove(e)});
 function up(e){if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(e.pointerType==='pen'){penDown=false;penT=Date.now()}
  if(mode==='pinch'){if(P.size===0){mode=null;if(z<1.04){z=1;apply()}}return}
  if(mode==='draw'&&live&&e.pointerId===live.pid){addPts(e);endStroke();mode=null;return}
  if(mode==='item'&&e.pointerId===down.id){itemEnd(e);mode=null;return}
+ if(mode==='nav'&&down&&e.pointerId===down.id&&g&&g.curl&&curl){mode=null;const hs=g.hist,v=hs.length>1?(hs[hs.length-1][0]-hs[0][0])/Math.max(1,hs[hs.length-1][1]-hs[0][1]):0,fast=Math.abs(v)>.4;
+  let commit=curl.dir>0?curl.P[0]<0:curl.P[0]>0;if(fast)commit=curl.dir>0?v<0:v>0;curlFinish(commit,fast);return}
  if(mode==='nav'&&down&&e.pointerId===down.id){mode=null;const dx=e.clientX-down.x,dy=e.clientY-down.y,dt=Date.now()-down.t;
   if(Math.hypot(dx,dy)<10&&dt<600)tapAt(down.target);else if(z<=1.01&&Math.abs(dx)>60&&Math.abs(dx)>1.3*Math.abs(dy))turn(dx<0?1:-1)}
  if(P.size===0)mode=null}
@@ -682,7 +759,7 @@ function itemEnd(e){const G=g;if(!G)return;
 
 /* ---------- toolbar ---------- */
 function buildBars(){
- $('#b-book').innerHTML=IC.book;$('#b-contents').innerHTML=IC.grid;$('#b-tpl').innerHTML=IC.tpl;$('#b-undo').innerHTML=IC.undo;$('#b-redo').innerHTML=IC.redo;$('#b-add').innerHTML=IC.plus;
+ $('#b-book').innerHTML=IC.book;$('#b-contents').innerHTML=IC.grid;$('#b-tpl').innerHTML=IC.tpl;$('#b-help').innerHTML=IC.help;$('#b-undo').innerHTML=IC.undo;$('#b-redo').innerHTML=IC.redo;$('#b-add').innerHTML=IC.plus;
  $('#b-prev').innerHTML=IC.prev;$('#b-next').innerHTML=IC.next;$('#b-today').innerHTML=IC.cal;$('#b-finger').innerHTML=IC.finger;$('#b-zo').innerHTML=IC.zo;$('#b-zi').innerHTML=IC.zi;
  const T=[['hand','Hand: move items, open days'],['pen','Pen'],['pencil','Pencil'],['brush','Brush'],['marker','Highlighter'],['sharpie','Marker'],['calli','Calligraphy'],['eraser','Eraser'],['serase','Stroke eraser']];
  $('#tools').innerHTML=T.map(([k,l],i)=>`${i===7?'<span class="sep"></span>':''}<button class="ib" data-tool="${k}" title="${l}" aria-label="${l}">${IC[k]}${i>0&&i<7?'<span class="tip"></span>':''}</button>`).join('');
@@ -711,8 +788,8 @@ $('#b-undo').onclick=()=>undoRedo(false);$('#b-redo').onclick=()=>undoRedo(true)
 $('#b-prev').onclick=()=>turn(-1);$('#b-next').onclick=()=>turn(1);
 $('#b-zi').onclick=()=>zoomBy(1.35);$('#b-zo').onclick=()=>zoomBy(1/1.35);$('#zl').onclick=()=>{z=1;apply()};
 $('#b-finger').onclick=()=>{S.set.finger=!S.set.finger;S.set.fingerChosen=true;updFinger();save();toast(S.set.finger?'Your finger draws. Swipe from the page edge to turn pages.':'Your finger turns pages, zooms and taps days.')};
-$('#b-today').onclick=()=>{const t=new Date();if(S.year!==t.getFullYear()){S.year=t.getFullYear();cur=-1;curEl&&curEl.remove();curEl=null;const i=PAGES.indexOf('c'+t.getMonth());cur=i;curEl=buildPage(PAGES[i]);book.insertBefore(curEl,$('#rings'));mountPage(curEl);updLabel()}else goTo(PAGES.indexOf('c'+t.getMonth()));setTimeout(()=>openDay(today()),flipping?450:0)};
-$('#b-add').onclick=()=>openAdd();$('#b-contents').onclick=()=>openContents();$('#b-tpl').onclick=()=>openTemplates();$('#b-book').onclick=()=>openBook();
+$('#b-today').onclick=()=>{const t=new Date();if(S.year!==t.getFullYear()){S.year=t.getFullYear();cur=-1;curEl&&curEl.remove();curEl=null;const i=PAGES.indexOf('c'+t.getMonth());cur=i;curEl=buildPage(PAGES[i]);book.insertBefore(curEl,$('#rings'));mountPage(curEl);updLabel()}else goTo(PAGES.indexOf('c'+t.getMonth()));setTimeout(()=>openDay(today()),flipping?780:0)};
+$('#b-add').onclick=()=>openAdd();$('#b-contents').onclick=()=>openContents();$('#b-tpl').onclick=()=>openTemplates();$('#b-book').onclick=()=>openBook();$('#b-help').onclick=()=>openHelp();
 addEventListener('keydown',e=>{if(!scrim.hidden){if(e.key==='Escape')closeSheet();return}if(/input|textarea|select/i.test(e.target.tagName))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undoRedo(e.shiftKey);return}
  if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);if((e.key==='Delete'||e.key==='Backspace')&&selId)itemAct('del')});
@@ -728,8 +805,24 @@ sh.addEventListener('input',e=>{if(e.target.matches('.opts input[type=color]')){
 const ov=n=>{const o=$(`.opts[data-name="${n}"]`,sh);return o?o.dataset.val:''};
 const swOpts=(n,list,v,custom=true)=>`<div class="opts" data-name="${n}" data-val="${esc(v)}">${list.map(c=>`<button type="button" class="sw${c===v?' on':''}" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}${custom?`<label class="sw cust"><input type="color" value="${/^#[0-9a-f]{6}$/i.test(v)?v:'#888888'}" aria-label="Any colour"></label>`:''}</div>`;
 const chOpts=(n,list,v)=>`<div class="opts" data-name="${n}" data-val="${esc(v)}">${list.map(([k,l])=>`<button type="button" class="chipo${k===v?' on':''}" data-v="${k}">${esc(l)}</button>`).join('')}</div>`;
-const fontSel=(id,v,extra)=>`<select id="${id}">${extra?`<option value="">${extra}</option>`:''}${FONTS.map(f=>`<option value="${f}"${f===v?' selected':''}>${f}</option>`).join('')}</select>`;
+const fontSel=(id,v,extra)=>`<div class="opts fontg" data-name="${id}" data-val="${esc(v||'')}">${extra?`<button type="button" class="fo${v?'':' on'}" data-v="">${esc(extra)}</button>`:''}${FONTS.map(f=>`<button type="button" class="fo${f===v?' on':''}" data-v="${f}" style="font-family:'${f}',cursive">${f}</button>`).join('')}</div>`;
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3600)}
+
+/* simple how-to guide */
+function openHelp(){const st=(ic,t,p)=>`<div class="step"><span class="si">${ic}</span><div><b>${t}</b><p>${p}</p></div></div>`;
+ openSheet('How to use Onyx-Planner',`<p class="sub">Everything saves by itself. Tap the ? button at the top any time to see this again.</p>
+ ${st(IC.next,'Turn the page','Swipe across the page like a real book, or tap the arrows at the bottom.')}
+ ${st(IC.pen,'Write and draw','Tap a pen at the top, then write with your Apple Pencil. Pick colours and size in the bar below the pens.')}
+ ${st(IC.eraser,'Erase','The first eraser rubs out like a pencil eraser. The one next to it removes a whole line in one touch.')}
+ ${st(IC.undo,'Oops?','Tap the curved arrow to undo.')}
+ ${st(IC.hand,'Add plans','Tap the hand, then tap any day. Choose Add event or task. You can make it repeat every day, week, month or year.')}
+ ${st(IC.plus,'Stickers, photos and notes','Tap + to add stickers, emoji, photos, sticky notes and to-do lists.')}
+ ${st(IC.smile,'Your own stickers','Press and hold a sticker or cut-out photo and choose Copy. Then tap +, then Stickers & emoji, tap the box at the top and choose Paste. It saves to My stickers.')}
+ ${st(IC.hand,'Move things around','With the hand picked, drag a sticker or note. The corner dot makes it bigger, the top dot turns it, and a double tap edits it.')}
+ ${st(IC.tpl,'Change the month style','Tap the paint palette for holiday and seasonal looks.')}
+ ${st(IC.book,'Make it yours','Tap the book button to change the cover, colours, fonts and more.')}
+ ${st(IC.zi,'Zoom','Pinch with two fingers, or use the magnifying glass buttons.')}
+ <button class="btn pri wide" data-close2>Got it</button>`,sh=>{$('[data-close2]',sh).onclick=closeSheet})}
 
 /* day sheet & events */
 function openDay(s){const p=pd(s),occ=occursOn(s),h=S.set.hol?holidays(p.y)[s]:'';
@@ -781,11 +874,47 @@ function openAdd(){const id=curId();
   if(a==='text')textEditor({k:'text',w:400,h:90,txt:'',font:'Caveat',color:S.tool.c,fs:44},true);
   if(a==='widget')widgetEditor({k:'note',w:260,h:240,bg:'#e5dbff',color:'#2b1d5c',font:'Fredoka',shape:'fold',fs:22,title:'My widget',txt:''},true,true);
   if(a==='event'){const m=monthOf(id),t=new Date();openDay(m!=null&&(m!==t.getMonth()||S.year!==t.getFullYear())?ds(S.year,m,1):today())}}})}
-function openStickers(){openSheet('Stickers & emoji',`<h3 style="margin-top:6px">Stickers</h3><div class="sgrid">${Object.keys(STK).map(k=>`<button data-s="${k}" aria-label="${k}">${stkSVG(k)}</button>`).join('')}</div>
+function openStickers(){openSheet('Stickers & emoji',`<h3 style="margin-top:6px">My stickers</h3>
+ <div id="pz" class="pastezone" contenteditable="true" role="textbox" aria-label="Paste a sticker here" data-ph="Tap here, then press and hold and choose Paste. Or open the emoji keyboard and pick one of your stickers."></div>
+ <div class="row"><button class="btn" data-a="pickstk">Choose a sticker picture</button></div>
+ ${S.myStickers.length?`<div class="sgrid">${S.myStickers.map((s,i)=>`<div class="mys"><button data-ms="${i}" aria-label="Add this sticker"><img src="${safeImg(s.src)}" alt=""></button><button class="msx" data-msx="${i}" aria-label="Remove from My stickers">×</button></div>`).join('')}</div>`:'<p class="empty">Stickers you paste are saved here so you can use them again.</p>'}
+ <h3>Stickers</h3><div class="sgrid">${Object.keys(STK).map(k=>`<button data-s="${k}" aria-label="${k}">${stkSVG(k)}</button>`).join('')}</div>
  ${S.recent.length?`<h3>Recently used</h3><div class="egrid">${S.recent.map(c=>`<button data-e="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}<h3>Emoji</h3><div class="egrid">${EMO.map(c=>`<button data-e="${c}">${c}</button>`).join('')}</div>`,sh=>{
- sh.onclick=e=>{const s=e.target.closest('[data-s]'),m=e.target.closest('[data-e]');
+ bindPaste($('#pz',sh));
+ sh.onclick=e=>{const ms=e.target.closest('[data-ms]'),mx=e.target.closest('[data-msx]');
+  if(mx){S.myStickers.splice(+mx.dataset.msx,1);save();openStickers();return}
+  if(ms){placeSticker(S.myStickers[+ms.dataset.ms]);return}
+  if(e.target.closest('[data-a=pickstk]')){$('#f-stk').click();return}
+  const s=e.target.closest('[data-s]'),m=e.target.closest('[data-e]');
   if(s){const t=STK[s.dataset.s],k=t.w>t.h*2?220:130;closeSheet();addItem({k:'sticker',key:s.dataset.s,w:k,h:Math.round(k*t.h/t.w)})}
   if(m){const c=m.dataset.e;S.recent=[c,...S.recent.filter(x=>x!==c)].slice(0,12);closeSheet();addItem({k:'emoji',ch:c,w:110,h:110})}}})}
+/* her own stickers: pasted, inserted from the sticker keyboard, dropped or picked; background kept clear */
+const firstChar=t=>{try{if(window.Intl&&Intl.Segmenter){for(const s of new Intl.Segmenter().segment(t))return s.segment}}catch(_){}return [...t][0]||''};
+const isEmoji=t=>{try{return /\p{Extended_Pictographic}/u.test(t)}catch(_){return false}};
+function stickerFromImage(im){let w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)throw 0;const k=Math.min(1,700/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+ let t=0,l=0,r=w-1,b=h-1;try{const d=x.getImageData(0,0,w,h).data,A=(X,Y)=>d[(Y*w+X)*4+3]>8,rowE=Y=>{for(let X=0;X<w;X++)if(A(X,Y))return false;return true},colE=X=>{for(let Y=t;Y<=b;Y++)if(A(X,Y))return false;return true};
+  while(t<b&&rowE(t))t++;while(b>t&&rowE(b))b--;while(l<r&&colE(l))l++;while(r>l&&colE(r))r--}catch(_){}
+ const tw=r-l+1,th=b-t+1;let out=c;if(tw<w||th<h){out=document.createElement('canvas');out.width=tw;out.height=th;out.getContext('2d').drawImage(c,l,t,tw,th,0,0,tw,th)}
+ return{src:out.toDataURL('image/png'),w:tw,h:th}}
+function loadImage(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+async function stickerFromBlob(blob){const u=URL.createObjectURL(blob);try{return stickerFromImage(await loadImage(u))}finally{URL.revokeObjectURL(u)}}
+function keepSticker(s){if(!S.myStickers.some(x=>x.src===s.src))S.myStickers=[{id:uid(),...s},...S.myStickers].slice(0,80);save()}
+function placeSticker(s){if(!s)return;const w=Math.min(220,Math.max(90,s.w)),h=Math.round(w*s.h/s.w);closeSheet();addItem({k:'img',src:s.src,w,h})}
+async function addStickers(files){let first=true,n=0;for(const f of files){try{const s=await stickerFromBlob(f);keepSticker(s);n++;if(first){placeSticker(s);first=false}}catch(_){}}
+ if(!n)toast("That sticker couldn't be read. Try copying it again.");else if(n>1)toast(n+' stickers saved to My stickers')}
+const imgFiles=dt=>{const out=[];if(!dt)return out;try{for(const it of dt.items||[])if(it.kind==='file'&&/^image\//.test(it.type)){const f=it.getAsFile();if(f)out.push(f)}}catch(_){}if(!out.length)for(const f of dt.files||[])if(/^image\//.test(f.type))out.push(f);return out};
+function pasteText(t){t=(t||'').trim();if(t&&isEmoji(t)){closeSheet();addItem({k:'emoji',ch:firstChar(t),w:110,h:110});return true}return false}
+function bindPaste(pz){if(!pz)return;
+ pz.addEventListener('paste',e=>{e.preventDefault();const fs=imgFiles(e.clipboardData);if(fs.length){addStickers(fs);return}if(!pasteText(e.clipboardData&&e.clipboardData.getData('text/plain')))toast('Nothing to paste yet. Copy a sticker or a cut-out photo first.')});
+ pz.addEventListener('beforeinput',e=>{const fs=imgFiles(e.dataTransfer);if(fs.length){e.preventDefault();addStickers(fs)}});
+ pz.addEventListener('input',async()=>{const im=pz.querySelector('img');
+  if(im){try{if(!im.complete)await new Promise((r,j)=>{im.onload=r;im.onerror=j});const s=stickerFromImage(im);pz.innerHTML='';keepSticker(s);placeSticker(s)}catch(_){pz.innerHTML='';toast('Press and hold the sticker, choose Copy, then paste it here.')}return}
+  const t=pz.textContent;if(t.trim()){pz.textContent='';pasteText(t)}})}
+document.addEventListener('paste',e=>{if(!scrim.hidden||/input|textarea/i.test(e.target.tagName||'')||e.target.isContentEditable)return;const fs=imgFiles(e.clipboardData);if(fs.length){e.preventDefault();addStickers(fs)}});
+stage.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+stage.addEventListener('drop',e=>{const fs=imgFiles(e.dataTransfer);if(fs.length){e.preventDefault();addStickers(fs)}});
+$('#f-stk').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addStickers(fs)};
 $('#f-photo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const im=await loadImg(f,1400);const w=300,h=Math.round(w*im.h/im.w*.9+w*.17);addItem({k:'photo',src:im.src,w,h,fr:'polaroid',cap:''})}catch(_){toast("That picture couldn't be opened")}};
 function loadImg(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({src:c.toDataURL('image/jpeg',.85),w:c.width,h:c.height})};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 
@@ -801,23 +930,23 @@ function widgetEditor(it,isNew,builder){
  <div class="fld"><span>Paper colour</span>${swOpts('bg',NOTEBG,col(it.bg,'#ffec99'))}</div>
  <div class="fld"><span>Ink colour</span>${swOpts('fc',['#22223b','#3b3000','#0b3a5b','#2b1d5c','#7a1f1f','#1b4332','#ffffff'],col(it.color))}</div>
  <div class="fld"><span>Shape</span>${chOpts('shape',[['square','Square'],['round','Rounded'],['fold','Folded corner'],['tape','Taped'],['torn','Torn edge'],['circle','Circle']],it.shape||'square')}</div>
- <div class="two"><label class="fld"><span>Font</span>${fontSel('we-f',font(it.font))}</label><label class="fld"><span>Text size</span><input type="range" id="we-s" min="14" max="48" value="${+it.fs||24}"></label></div>
+ <div class="two"><div class="fld"><span>Font</span>${fontSel('we-f',font(it.font))}</div><label class="fld"><span>Text size</span><input type="range" id="we-s" min="14" max="48" value="${+it.fs||24}"></label></div>
  <label class="check"><input type="checkbox" id="we-save"${builder?' checked':''}> Save this design to My widgets</label>
  <div class="row"><button class="btn pri" data-a="ok">${isNew?'Add to page':'Save'}</button><button class="btn" data-a="cancel">Cancel</button></div>`,sh=>{
  const sync=()=>{const k=ov('wk');$('#we-txw').hidden=k!=='note';$('#we-lw').hidden=k!=='todo'};sync();pickCb=n=>{if(n==='wk')sync()};
  sh.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='cancel'){closeSheet();return}
   const k=ov('wk'),old=it.list||[],lines=$('#we-l').value.split('\n').map(x=>x.trim()).filter(Boolean);
-  const v={k,title:$('#we-t').value.trim(),bg:ov('bg'),color:ov('fc'),shape:ov('shape'),font:$('#we-f').value,fs:+$('#we-s').value};
+  const v={k,title:$('#we-t').value.trim(),bg:ov('bg'),color:ov('fc'),shape:ov('shape'),font:ov('we-f'),fs:+$('#we-s').value};
   S.prefs[k]={bg:v.bg,color:v.color,shape:v.shape,font:v.font,fs:v.fs};
   if(k==='note'){v.txt=$('#we-x').value;v.list=undefined}else{v.list=lines.map(t=>({t,d:!!(old.find(r=>r.t===t)||{}).d}));v.txt=undefined}
   if($('#we-save').checked){S.widgets.push({name:v.title||(k==='todo'?'Checklist':'Note'),...v,w:it.w,h:it.h,list:v.list?v.list.map(r=>({t:r.t,d:false})):undefined});toast('Saved to My widgets')}
   closeSheet();if(isNew){addItem({...it,...v})}else{pushUndo(curId());Object.assign(it,v);renderItems();save()}}})}
 function textEditor(it,isNew){if(isNew&&S.prefs.text)it={...it,...S.prefs.text};openSheet(isNew?'Add text':'Edit text',`<label class="fld"><span>Text</span><textarea id="te-x" rows="3" maxlength="500">${esc(it.txt)}</textarea></label>
- <div class="two"><label class="fld"><span>Font</span>${fontSel('te-f',font(it.font))}</label><label class="fld"><span>Size</span><input type="range" id="te-s" min="16" max="110" value="${+it.fs||40}"></label></div>
+ <div class="two"><div class="fld"><span>Font</span>${fontSel('te-f',font(it.font))}</div><label class="fld"><span>Size</span><input type="range" id="te-s" min="16" max="110" value="${+it.fs||40}"></label></div>
  <div class="fld"><span>Colour</span>${swOpts('tc',INKS,col(it.color))}</div><div class="row"><button class="btn pri" data-a="ok">${isNew?'Add to page':'Save'}</button></div>`,sh=>{
  setTimeout(()=>$('#te-x').focus(),60);
  sh.onclick=e=>{if(!e.target.closest('[data-a=ok]'))return;const t=$('#te-x').value;if(!t.trim()){toast('Type something first');return}const fs=+$('#te-s').value,lines=t.split('\n');
-  const v={txt:t,font:$('#te-f').value,fs,color:ov('tc'),w:Math.max(it.w||0,Math.min(700,Math.round(Math.max(...lines.map(l=>l.length))*fs*.5+20))),h:Math.round(lines.length*fs*1.2+16)};
+  const v={txt:t,font:ov('te-f'),fs,color:ov('tc'),w:Math.max(it.w||0,Math.min(700,Math.round(Math.max(...lines.map(l=>l.length))*fs*.5+20))),h:Math.round(lines.length*fs*1.2+16)};
   S.prefs.text={font:v.font,fs:v.fs,color:v.color};
   closeSheet();if(isNew)addItem({...it,...v});else{pushUndo(curId());Object.assign(it,v);renderItems();save()}}})}
 function photoEditor(it){openSheet('Photo',`<div class="fld"><span>Frame</span>${chOpts('fr',[['polaroid','Polaroid'],['plain','Plain'],['round','Circle'],['tape','Taped']],it.fr||'polaroid')}</div>
@@ -871,12 +1000,12 @@ function tplForm(base,scope){const m=monthOf(curId())??new Date().getMonth(),b=b
  <div class="fld"><span>Text colour</span>${swOpts('pi',['#222222','#2b2a33','#1c2f4a','#4a1d2b','#3a2717','#ecebff'],col(b.ink))}</div>
  <div class="fld"><span>Accent colours</span>${swOpts('pa',['#5b4bd6','#e03160','#2f9e44','#f08c00','#1688b0','#c92a2a','#b8860b'],col(b.accent))}<div style="height:6px"></div>${swOpts('pb',['#ffa94d','#ff9eb5','#91c8ff','#c9a227','#74b816','#9d8cff','#adb5bd'],col(b.accent2))}</div>
  <div class="fld"><span>Header art</span>${chOpts('mo',[['none','None'],...Object.keys(MOTIF).map(k=>[k,k[0].toUpperCase()+k.slice(1)])],b.motif)}</div>
- <label class="fld"><span>Heading font</span>${fontSel('tf-h',font(b.head))}</label>
+ <div class="fld"><span>Heading font</span>${fontSel('tf-h',font(b.head))}</div>
  <label class="check"><input type="checkbox" id="tf-i"${base?' checked':''}> Include the stickers and widgets on ${MON[m]}'s calendar page</label>
  <label class="check"><input type="checkbox" id="tf-s"> Include the drawing on ${MON[m]}'s calendar page</label>
  <div class="row"><button class="btn pri" data-a="ok">Save and apply</button><button class="btn" data-a="back">Back</button></div>`,sh=>{
  sh.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='back'){openTemplates(scope);return}
-  const d=pdata('c'+m),raw={name:$('#tf-n').value.trim()||'My template',paper:ov('pp'),ink:ov('pi'),accent:ov('pa'),accent2:ov('pb'),motif:ov('mo'),head:$('#tf-h').value,items:$('#tf-i').checked?d.i.filter(i=>i.k!=='photo'):undefined,strokes:$('#tf-s').checked?d.s:undefined};
+  const d=pdata('c'+m),raw={name:$('#tf-n').value.trim()||'My template',paper:ov('pp'),ink:ov('pi'),accent:ov('pa'),accent2:ov('pb'),motif:ov('mo'),head:ov('tf-h'),items:$('#tf-i').checked?d.i.filter(i=>i.k!=='photo'):undefined,strokes:$('#tf-s').checked?d.s:undefined};
   const t=cleanTpl(raw);t.id='c_'+uid();S.custom.push(t);
   if(scope==='all'){S.tplSet=t.id;S.monthTpl={}}else S.monthTpl[m]=t.id;save();rebuildCurrent();toast(`Saved ${t.name}. Share it from My templates.`);openTemplates(scope)}})}
 
@@ -892,13 +1021,13 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
  <div class="fld"><span>Cover colour</span>${swOpts('cc',COVERS,col(c.color))}</div>
  <div class="fld"><span>Pattern</span>${chOpts('cp',[['linen','Linen'],['plain','Smooth'],['dots','Polka dots'],['stripes','Stripes'],['plaid','Plaid'],['floral','Floral']],c.pattern)}</div>
  <div class="two"><label class="fld"><span>Title</span><input type="text" id="bk-t" value="${esc(c.title)}" maxlength="40"></label><label class="fld"><span>Subtitle</span><input type="text" id="bk-s" value="${esc(c.sub)}" maxlength="40"></label></div>
- <div class="two"><label class="fld"><span>Title font</span>${fontSel('bk-f',font(c.font))}</label><div class="fld"><span>Title colour</span>${swOpts('ci',['#fff8ea','#ffffff','#22223b','#f2cc8f','#ffd166'],col(c.ink,'#fff'))}</div></div>
+ <div class="two"><div class="fld"><span>Title font</span>${fontSel('bk-f',font(c.font))}</div><div class="fld"><span>Title colour</span>${swOpts('ci',['#fff8ea','#ffffff','#22223b','#f2cc8f','#ffd166'],col(c.ink,'#fff'))}</div></div>
  <div class="row"><button class="btn" data-a="cph">${c.photo?'Change cover photo':'Add a cover photo'}</button>${c.photo?'<button class="btn dan" data-a="cphx">Remove photo</button>':''}</div>
  <div class="fld"><span>Binding</span>${chOpts('bd',[['rings','Rings'],['band','Rings and elastic band'],['stitched','Stitched']],c.binding)}</div>
  <div class="fld"><span>Ring colour</span>${swOpts('rc',['#c7c9d3','#d4af37','#e8b4b8','#b08d57','#222222','#7fb3d5'],col(L.ring))}</div>
  <h3>Desk & writing</h3>
  <div class="fld"><span>Desk colour</span>${swOpts('dk',DESKS,col(L.desk))}</div>
- <div class="two"><label class="fld"><span>Font for events and notes</span>${fontSel('bk-tf',font(L.font))}</label><label class="fld"><span>Month heading font</span>${fontSel('bk-hf',L.head,'From each month’s template')}</label></div>
+ <div class="two"><div class="fld"><span>Font for events and notes</span>${fontSel('bk-tf',font(L.font))}</div><div class="fld"><span>Month heading font</span>${fontSel('bk-hf',L.head,'From each month’s template')}</div></div>
  <div class="fld"><span>Page text colour</span><div class="row" style="margin:0"><button type="button" class="chipo${L.ink?'':' on'}" data-a="inkx">From template</button>${swOpts('pi',['#22223b','#1c2f4a','#4a1d2b','#1b4332','#5c2d91','#7a1f1f'],L.ink||'',true)}</div></div>
  <h3>Planner</h3>
  <div class="two"><label class="fld"><span>Year</span><select id="bk-y">${Array.from({length:8},(_,i)=>y-2+i).map(v=>`<option${v===S.year?' selected':''}>${v}</option>`).join('')}</select></label>
@@ -912,7 +1041,7 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
  <h3>Backup</h3><p class="sub">Your planner is saved in this browser on this device. Keep a backup file in case the browser data is cleared, or to move it to another device.</p>
  <div class="row"><button class="btn" data-a="exp">Save backup file</button><button class="btn" data-a="imp">Restore from backup</button><button class="btn dan" data-a="reset">Start over…</button></div><div id="bk-out"></div>`,sh=>{
  const re=()=>{applyLook();rebuildCurrent();save()};
- pickCb=(n,v)=>{({cc:()=>c.color=v,cp:()=>c.pattern=v,ci:()=>c.ink=v,bd:()=>{c.binding=v;renderRings()},rc:()=>{L.ring=v;renderRings()},dk:()=>L.desk=v,pi:()=>{L.ink=v;const x=$('[data-a=inkx]',sh);x&&x.classList.remove('on')},nums:()=>st.nums=v}[n]||(()=>0))();re()};
+ pickCb=(n,v)=>{({'bk-f':()=>c.font=v,'bk-tf':()=>L.font=v,'bk-hf':()=>L.head=v,cc:()=>c.color=v,cp:()=>c.pattern=v,ci:()=>c.ink=v,bd:()=>{c.binding=v;renderRings()},rc:()=>{L.ring=v;renderRings()},dk:()=>L.desk=v,pi:()=>{L.ink=v;const x=$('[data-a=inkx]',sh);x&&x.classList.remove('on')},nums:()=>st.nums=v}[n]||(()=>0))();re()};
  sh.oninput=e=>{const t=e.target;if(t.id==='bk-t'){c.title=t.value;re()}if(t.id==='bk-s'){c.sub=t.value;re()}};
  sh.onchange=e=>{const t=e.target;if(t.id==='bk-f')c.font=t.value;if(t.id==='bk-tf')L.font=t.value;if(t.id==='bk-hf')L.head=t.value;if(t.id==='bk-w')st.week=+t.value;if(t.id==='bk-h')st.hol=t.checked;
   if(t.id==='bk-fi'){st.finger=t.checked;st.fingerChosen=true;updFinger()}if(t.id==='bk-y'){setYear(+t.value);return}re()};
@@ -935,7 +1064,7 @@ function openBook(){const c=S.cover,L=S.look,st=S.set,y=new Date().getFullYear()
   if(a==='reset')$('#bk-out').innerHTML='<p class="sub">This erases every event, drawing, sticker and template in this planner on this device. It cannot be undone unless you have a backup file.</p><div class="row"><button class="btn dan" data-a="reset2">Erase everything</button></div>';
   if(a==='reset2'){S=fresh();S.events=[];flush();applyLook();renderProps();updFinger();renderRings();cur=PAGES.indexOf('c'+new Date().getMonth());rebuildCurrent();closeSheet();toast('Fresh planner ready')}}})}
 $('#f-cover').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const im=await loadImg(f,1000);S.cover.photo=im.src;save();if(curId()==='cover')rebuildCurrent();openBook();toast('Cover photo added')}catch(_){toast("That picture couldn't be opened")}};
-async function exportBackup(){flush();const data=JSON.stringify({app:'paper-planner',v:1,saved:new Date().toISOString(),state:S}),name=`planner-backup-${today()}.json`;
+async function exportBackup(){flush();const data=JSON.stringify({app:'paper-planner',v:1,saved:new Date().toISOString(),state:S}),name=`onyx-planner-backup-${today()}.json`;
  let dl=null;try{if(window.claude&&window.claude.use)dl=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),2500))])}catch(_){}
  if(dl){try{await dl.save({filename:name,data});toast('Backup saved');return}catch(_){}}
  try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Backup file created')}catch(_){toast("This browser blocked the download")}}
@@ -970,7 +1099,7 @@ $('#upd-x').onclick=()=>{$('#upd').hidden=true};
 addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setInterval(checkUpdate,30*60000);
 
 function applyLook(){document.body.style.setProperty('--desk',col(S.look.desk,'#3d405b'));$('meta[name=theme-color]').content=col(S.look.desk,'#3d405b')}
-function makeIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle=col(S.cover.color);x.fillRect(0,0,180,180);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,26,180);x.strokeStyle='#e9e9ef';x.lineWidth=6;for(let i=0;i<5;i++){x.beginPath();x.ellipse(20,28+i*31,14,6,0,0,6.3);x.stroke()}x.fillStyle='#fff8ea';x.font='bold 84px Georgia,serif';x.textAlign='center';x.fillText('P',105,122);$('#ati').href=c.toDataURL('image/png')}catch(_){}}
+function makeIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle=col(S.cover.color);x.fillRect(0,0,180,180);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,26,180);x.strokeStyle='#e9e9ef';x.lineWidth=6;for(let i=0;i<5;i++){x.beginPath();x.ellipse(20,28+i*31,14,6,0,0,6.3);x.stroke()}x.fillStyle='#fff8ea';x.font='bold 84px Georgia,serif';x.textAlign='center';x.fillText('O',105,122);$('#ati').href=c.toDataURL('image/png')}catch(_){}}
 
 /* ---------- boot ---------- */
 async function boot(){await DB.open();let s=await DB.get('state');const first=!s||!s.v;S=first?seed():migrate(s);
@@ -981,7 +1110,8 @@ async function boot(){await DB.open();let s=await DB.get('state');const first=!s
  setTimeout(checkUpdate,4000);
  try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
  setTimeout(()=>{try{if(navigator.onLine&&document.fonts)FONTS.forEach(f=>document.fonts.load(`700 20px "${f}"`).catch(()=>{}))}catch(_){}},5000);
- if(first){flush();setTimeout(()=>toast('Write with Apple Pencil or your finger. Choose the hand tool to tap a day and add events.'),600)}}
+ if(first)flush();
+ if(!S.prefs.helped){S.prefs.helped=true;save();setTimeout(openHelp,700)}}
 boot();
 }
 </script>

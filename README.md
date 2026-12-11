@@ -1,4 +1,4 @@
-# Astro-Planner
+# Onyx-Planner
 
 I made this for my girlfriend.
 
